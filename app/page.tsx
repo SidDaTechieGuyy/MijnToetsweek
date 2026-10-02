@@ -94,7 +94,7 @@ export default function Page() {
 
   const days = useMemo(() => datesBetween(from, to), [from, to])
   const visibleDays = days.length ? days : [from]
-  const eventDays = visibleDays.filter((date) => entries.some((entry) => entry.date === date))
+  const eventDays = Array.from(new Set(entries.map((entry) => entry.date).filter(Boolean))).sort((a, b) => a.localeCompare(b))
   const dayList = eventDays.length ? eventDays : visibleDays
   const weekStart = new Date(`${from}T12:00:00`); weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7) + weekOffset * 7)
   const weekDays = Array.from({ length: 14 }, (_, index) => { const date = new Date(weekStart); date.setDate(weekStart.getDate() + index); return iso(date) })
