@@ -126,6 +126,16 @@ export default function Page() {
   const toggleFilter = (subject: string) => setSelectedFilters((current) => current.includes(subject) ? current.filter((item) => item !== subject) : [...current, subject])
   useEffect(() => { if (viewMode !== 'week') return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'ArrowLeft') shiftWeek(-1); if (event.key === 'ArrowRight') shiftWeek(1) }; window.addEventListener('keydown', onKeyDown); return () => window.removeEventListener('keydown', onKeyDown) }, [viewMode])
 
+  if (!isHydrated) {
+    return <main className="planner-shell loading-screen" aria-live="polite" aria-busy="true">
+      <div className="loading-card">
+        <div className="loading-spinner" aria-hidden="true" />
+        <strong>Planning laden</strong>
+        <span>Even je opgeslagen planning ophalen...</span>
+      </div>
+    </main>
+  }
+
   return <main className="planner-shell">
     <header className="topbar"><div className="brand"><div className="brand-mark"><CalendarDays size={18} /></div><div><strong>Toetsweek</strong><span>planner</span></div></div><div className="top-actions"><button className="ghost-button" onClick={() => setViewMode(viewMode === 'day' ? 'week' : 'day')}><List size={16} /> {viewMode === 'day' ? 'Weekoverzicht' : 'Dagoverzicht'}</button><button className="ghost-button" onClick={() => setShowSettings(true)}><Settings size={16} /> Instellingen</button></div></header>
     <section className="hero"><div><p className="eyebrow">Persoonlijke planning</p><h1>Mijn <em>toetsweek</em></h1><p className="intro">Plan toetsen, leerwerk en algemene notities op één overzichtelijke kalender.</p></div><div className="stats"><div><strong>{examCount}</strong><span>toetsen</span></div><div><strong>{taskCount}</strong><span>leerwerk</span></div></div></section>
