@@ -35,7 +35,7 @@ export default function Page() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
   const [newSubject, setNewSubject] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
-  const hydrated = useRef(false)
+  const [isHydrated, setIsHydrated] = useState(false)
 
   useEffect(() => {
     try {
@@ -55,12 +55,12 @@ export default function Page() {
         if (Array.isArray(data.subjects)) setAvailableSubjects(data.subjects)
       }
     } catch {}
-    hydrated.current = true
+    setIsHydrated(true)
   }, [])
   useEffect(() => {
-    if (!hydrated.current) return
+    if (!isHydrated) return
     try { localStorage.setItem('toetsweek-planner', JSON.stringify({ from, to, entries, plannerName, periods, activePeriodId, subjects: availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters })) } catch {}
-  }, [from, to, entries, plannerName, periods, activePeriodId, availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters])
+  }, [isHydrated, from, to, entries, plannerName, periods, activePeriodId, availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters])
   useEffect(() => { if (!activePeriodId) return; setPeriods((current) => current.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries } : period)) }, [activePeriodId, plannerName, from, to, entries])
 
   const days = useMemo(() => datesBetween(from, to), [from, to])
