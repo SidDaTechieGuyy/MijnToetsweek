@@ -35,9 +35,32 @@ export default function Page() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
   const [newSubject, setNewSubject] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
+  const hydrated = useRef(false)
 
-  useEffect(() => { const saved = localStorage.getItem('toetsweek-planner'); if (saved) { try { const data = JSON.parse(saved); const cleanName = (value?: string) => (value || 'Mijn toetsweek').replace(/toetsweekss/gi, 'toetsweek'); const savedPeriods: Period[] = data.periods ? data.periods.map((period: Period) => ({ ...period, name: cleanName(period.name) })) : (data.from ? [{ id: uid(), name: cleanName(data.plannerName), from: data.from, to: data.to, entries: data.entries || [] }] : []); setPeriods(savedPeriods); const active = savedPeriods[0]; if (active) { setActivePeriodId(active.id); setFrom(active.from); setTo(active.to); setEntries(active.entries); setPlannerName(active.name) } if (data.selectedDate) setSelectedDate(data.selectedDate); else if (active) setSelectedDate(active.from); if (data.viewMode === 'day' || data.viewMode === 'week') setViewMode(data.viewMode); if (Number.isInteger(data.weekOffset)) setWeekOffset(data.weekOffset); setAvailableSubjects(data.subjects || defaultSubjects) } catch {} } }, [])
-  useEffect(() => { localStorage.setItem('toetsweek-planner', JSON.stringify({ from, to, entries, plannerName, periods, subjects: availableSubjects, selectedDate, viewMode, weekOffset })) }, [from, to, entries, plannerName, periods, availableSubjects, selectedDate, viewMode, weekOffset])
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('toetsweek-planner')
+      if (saved) {
+        const data = JSON.parse(saved)
+        const cleanName = (value?: string) => (value || 'Mijn toetsweek').replace(/toetsweekss/gi, 'toetsweek')
+        const savedPeriods: Period[] = data.periods ? data.periods.map((period: Period) => ({ ...period, name: cleanName(period.name) })) : (data.from ? [{ id: uid(), name: cleanName(data.plannerName), from: data.from, to: data.to, entries: data.entries || [] }] : [])
+        setPeriods(savedPeriods)
+        const active = savedPeriods.find((period) => period.id === data.activePeriodId) || savedPeriods[0]
+        if (active) { setActivePeriodId(active.id); setFrom(active.from); setTo(active.to); setEntries(active.entries); setPlannerName(active.name) }
+        if (data.selectedDate) setSelectedDate(data.selectedDate)
+        else if (active) setSelectedDate(active.from)
+        if (data.viewMode === 'day' || data.viewMode === 'week') setViewMode(data.viewMode)
+        if (Number.isInteger(data.weekOffset)) setWeekOffset(data.weekOffset)
+        if (Array.isArray(data.selectedFilters)) setSelectedFilters(data.selectedFilters)
+        if (Array.isArray(data.subjects)) setAvailableSubjects(data.subjects)
+      }
+    } catch {}
+    hydrated.current = true
+  }, [])
+  useEffect(() => {
+    if (!hydrated.current) return
+    try { localStorage.setItem('toetsweek-planner', JSON.stringify({ from, to, entries, plannerName, periods, activePeriodId, subjects: availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters })) } catch {}
+  }, [from, to, entries, plannerName, periods, activePeriodId, availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters])
   useEffect(() => { if (!activePeriodId) return; setPeriods((current) => current.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries } : period)) }, [activePeriodId, plannerName, from, to, entries])
 
   const days = useMemo(() => datesBetween(from, to), [from, to])
