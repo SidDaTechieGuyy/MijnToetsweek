@@ -35,6 +35,7 @@ export default function Page() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([])
   const [newSubject, setNewSubject] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
+  const skipInitialSave = useRef(true)
   const [isHydrated, setIsHydrated] = useState(false)
 
   useEffect(() => {
@@ -43,10 +44,13 @@ export default function Page() {
       if (saved) {
         const data = JSON.parse(saved)
         const cleanName = (value?: string) => (value || 'Mijn toetsweek').replace(/toetsweekss/gi, 'toetsweek')
-        const savedPeriods: Period[] = data.periods ? data.periods.map((period: Period) => ({ ...period, name: cleanName(period.name) })) : (data.from ? [{ id: uid(), name: cleanName(data.plannerName), from: data.from, to: data.to, entries: data.entries || [] }] : [])
+        const savedPeriods: Period[] = Array.isArray(data.periods) && data.periods.length > 0
+          ? data.periods.map((period: Period) => ({ ...period, name: cleanName(period.name), entries: Array.isArray(period.entries) ? period.entries : [] }))
+          : (data.from ? [{ id: data.activePeriodId || uid(), name: cleanName(data.plannerName), from: data.from, to: data.to, entries: Array.isArray(data.entries) ? data.entries : [] }] : [])
         setPeriods(savedPeriods)
         const active = savedPeriods.find((period) => period.id === data.activePeriodId) || savedPeriods[0]
         if (active) { setActivePeriodId(active.id); setFrom(active.from); setTo(active.to); setEntries(active.entries); setPlannerName(active.name) }
+        else if (Array.isArray(data.entries)) setEntries(data.entries)
         if (data.selectedDate) setSelectedDate(data.selectedDate)
         else if (active) setSelectedDate(active.from)
         if (data.viewMode === 'day' || data.viewMode === 'week') setViewMode(data.viewMode)
@@ -59,9 +63,34 @@ export default function Page() {
   }, [])
   useEffect(() => {
     if (!isHydrated) return
-    try { localStorage.setItem('toetsweek-planner', JSON.stringify({ from, to, entries, plannerName, periods, activePeriodId, subjects: availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters })) } catch {}
+    if (skipInitialSave.current) {
+      skipInitialSave.current = false
+      return
+    }
+    const currentPeriods = periods.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries } : period)
+    try {
+      window.localStorage.setItem('toetsweek-planner', JSON.stringify({
+        version: 2,
+        from,
+        to,
+        entries,
+        plannerName,
+        periods: currentPeriods,
+        activePeriodId,
+        subjects: availableSubjects,
+        selectedDate,
+        viewMode,
+        weekOffset,
+        selectedFilters,
+      }))
+    } catch (error) {
+      console.error('[v0] Could not save planner data', error)
+    }
   }, [isHydrated, from, to, entries, plannerName, periods, activePeriodId, availableSubjects, selectedDate, viewMode, weekOffset, selectedFilters])
-  useEffect(() => { if (!activePeriodId) return; setPeriods((current) => current.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries } : period)) }, [activePeriodId, plannerName, from, to, entries])
+  useEffect(() => {
+    if (!activePeriodId) return
+    setPeriods((current) => current.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries } : period))
+  }, [activePeriodId, plannerName, from, to, entries])
 
   const days = useMemo(() => datesBetween(from, to), [from, to])
   const visibleDays = days.length ? days : [from]
@@ -74,7 +103,22 @@ export default function Page() {
   const taskCount = entries.filter((entry) => entry.type === 'leren' && visibleDays.includes(entry.date)).length
 
   const openNewEntry = (date = selectedDate) => { setSelectedDate(date); setEditing(null); setModal(true) }
-  const saveEntry = (value: Omit<Entry, 'id'> & { id?: string }) => { setEntries((current) => value.id ? current.map((entry) => entry.id === value.id ? { ...value, id: value.id } as Entry : entry) : [...current, { ...value, id: uid() } as Entry]); setModal(false); setEditing(null) }
+  const saveEntry = (value: Omit<Entry, 'id'> & { id?: string }) => {
+    const nextEntry = { ...value, id: value.id || uid() } as Entry
+    setEntries((current) => {
+      const nextEntries = value.id ? current.map((entry) => entry.id === value.id ? nextEntry : entry) : [...current, nextEntry]
+      const nextPeriods = periods.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries: nextEntries } : period)
+      try {
+        window.localStorage.setItem('toetsweek-planner', JSON.stringify({ version: 2, from, to, entries: nextEntries, plannerName, periods: nextPeriods, activePeriodId, subjects: availableSubjects, selectedDate: nextEntry.date, viewMode, weekOffset, selectedFilters }))
+      } catch (error) {
+        console.error('[v0] Could not save event', error)
+      }
+      return nextEntries
+    })
+    setSelectedDate(nextEntry.date)
+    setModal(false)
+    setEditing(null)
+  }
   const removeEntry = (id: string) => { setEntries((current) => current.filter((entry) => entry.id !== id)); setModal(false); setEditing(null) }
   const exportPlan = () => { const blob = new Blob([JSON.stringify({ from, to, entries, plannerName, subjects: availableSubjects }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'mijn-toetsweek-planning.json'; link.click(); URL.revokeObjectURL(url) }
   const importPlan = (file?: File) => { if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const data = JSON.parse(String(reader.result)); setFrom(data.from); setTo(data.to); setEntries(data.entries || []); setPlannerName(data.plannerName || 'Mijn toetsweek'); setAvailableSubjects(data.subjects || defaultSubjects); setSelectedDate(data.from) } catch { alert('Dit bestand kon niet worden gelezen.') } }; reader.readAsText(file) }
