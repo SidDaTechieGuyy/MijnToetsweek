@@ -121,6 +121,15 @@ body:has(.planner-shell.dark-mode) { background:#070a10 !important; color:#eef4f
 .planner-shell.dark-mode .add-button,.planner-shell.dark-mode .primary-button { background:var(--orange) !important; color:#160b05 !important; border-color:var(--orange) !important; }
 .planner-shell.dark-mode .modal-backdrop { background:rgb(0 0 0 / 78%) !important; }
 
+/* Last-resort cascade: dark mode must never leave a light header or white panel behind. */
+body:has(.planner-shell.dark-mode), body:has(.planner-shell.dark-mode) .planner-shell { background:var(--dark-bg,#070a10) !important; color:var(--dark-text,#eef4ff) !important; }
+body:has(.planner-shell.dark-mode) .topbar { background:var(--dark-bg,#070a10) !important; border-bottom-color:var(--dark-line,#29486d) !important; }
+body:has(.planner-shell.dark-mode) .planner-shell > *, body:has(.planner-shell.dark-mode) .workspace, body:has(.planner-shell.dark-mode) .sidebar, body:has(.planner-shell.dark-mode) .week-view, body:has(.planner-shell.dark-mode) .day-view, body:has(.planner-shell.dark-mode) .control-card, body:has(.planner-shell.dark-mode) .modal { color:var(--dark-text,#eef4ff) !important; }
+body:has(.planner-shell.dark-mode) .week-view, body:has(.planner-shell.dark-mode) .day-view, body:has(.planner-shell.dark-mode) .control-card, body:has(.planner-shell.dark-mode) .modal { background:var(--dark-surface,#0d1a2d) !important; border-color:var(--dark-line,#29486d) !important; }
+body:has(.planner-shell.dark-mode) .calendar-grid, body:has(.planner-shell.dark-mode) .calendar-day, body:has(.planner-shell.dark-mode) .calendar-day-head, body:has(.planner-shell.dark-mode) .calendar-item, body:has(.planner-shell.dark-mode) .entry-card, body:has(.planner-shell.dark-mode) .day-row { background:var(--dark-soft,#12243b) !important; border-color:var(--dark-line,#29486d) !important; color:var(--dark-text,#e8f1ff) !important; }
+body:has(.planner-shell.dark-mode) .add-button, body:has(.planner-shell.dark-mode) .primary-button { background:var(--orange) !important; color:#160b05 !important; }
+body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-mode) .outline-button, body:has(.planner-shell.dark-mode) .today-button, body:has(.planner-shell.dark-mode) .back-to-week, body:has(.planner-shell.dark-mode) .icon-button { background:var(--dark-soft,#12243b) !important; color:var(--dark-text,#e8f1ff) !important; border-color:var(--dark-line,#29486d) !important; }
+
 .theme-swatch { display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:var(--soft); color:var(--ink); font-size:11px; text-align:left; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
 .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent); }
