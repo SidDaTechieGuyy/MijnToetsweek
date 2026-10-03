@@ -64,7 +64,8 @@ button { cursor:pointer; }
   .onboarding-theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin:20px 0; }
   .onboarding-theme-grid button { display:flex; align-items:center; gap:9px; border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:10px; padding:10px; text-align:left; font-size:12px; }
   .onboarding-theme-grid button.selected { border-color:var(--teal); box-shadow:0 0 0 2px color-mix(in srgb, var(--teal) 18%, transparent); }
-  .theme-swatch { width:24px; height:24px; display:grid; place-items:center; flex:0 0 24px; border:1px solid color-mix(in srgb,var(--ink) 18%,transparent); border-radius:7px; background:#2f66e8; color:#fff; } .theme-swatch svg { display:block; opacity:1; visibility:visible; color:currentColor; stroke:currentColor; }
+  .onboarding-theme-grid .theme-swatch { width:24px; height:24px; display:grid; place-items:center; flex:0 0 24px; border:1px solid color-mix(in srgb,var(--ink) 18%,transparent); border-radius:7px; background:#2f66e8; color:#fff; }
+  .onboarding-theme-grid .theme-swatch svg { display:block; width:14px; height:14px; opacity:1; visibility:visible; color:#fff; stroke:#fff; }
   .theme-swatch-midnight { background:#818cf8; } .theme-swatch-ember { background:#fb923c; } .theme-swatch-forest { background:#86efac; } .theme-swatch-royal { background:#c084fc; }
   .onboarding-dark-toggle { margin-bottom:10px; }
   @media (max-width:600px) { .onboarding-modal { padding:24px; } .onboarding-theme-grid { grid-template-columns:1fr; } } .modal-head { display:flex; justify-content:space-between; align-items:start; margin-bottom:22px; } .modal h2 { font-size:25px; } .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; } .form-grid .full { grid-column:1/-1; } .form-grid label { color:var(--muted); } .time-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .optional { font-weight:400; text-transform:none; letter-spacing:normal; } textarea { resize:vertical; } .modal-actions { margin-top:24px; display:flex; justify-content:space-between; align-items:center; gap:0px; } .delete-button { border:0; background:transparent; color:#be6654; font-size:12px; font-weight:500; display:flex; align-items:center; gap:7px; } .modal-right { justify-content:flex-end; } .primary-button { padding:10px 20px; }
@@ -138,8 +139,6 @@ html body .planner-shell.dark-mode .entry-card:hover { background:var(--dark-bg)
 .planner-shell.dark-mode { background:var(--theme-bg,#080b12) !important; color:var(--ink,#eef4ff); }
 .planner-shell.dark-mode .topbar,.planner-shell.dark-mode .week-view,.planner-shell.dark-mode .day-view,.planner-shell.dark-mode .control-card,.planner-shell.dark-mode .modal { background:var(--theme-surface,#101827) !important; color:var(--ink,#eef4ff); border-color:var(--theme-line,#263c5b); }
 .planner-shell.dark-mode .calendar-day,.planner-shell.dark-mode .calendar-day-head,.planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card,.planner-shell.dark-mode .day-row,.planner-shell.dark-mode .modal input,.planner-shell.dark-mode .modal select,.planner-shell.dark-mode .modal textarea { background:var(--theme-soft,#111c2d) !important; color:var(--ink,#eef4ff); border-color:var(--theme-line,#263c5b); }
-.planner-shell.dark-mode .modal .theme-swatch { background:transparent; color:var(--ink,#eef4ff); border-color:var(--theme-line,#263c5b); }
-  .theme-swatch svg { display:block; width:14px; height:14px; stroke:currentColor; stroke-width:2.25; }
 .planner-shell.dark-mode .modal .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb,var(--orange) 25%,transparent); }
 
 /* Settings icon dots are intentionally single-tone; this does not alter planner colors. */
