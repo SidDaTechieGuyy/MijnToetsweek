@@ -263,13 +263,14 @@ html body:has(.dark-mode) .calendar-items > button.calendar-item:hover { backgro
 .planner-shell.dark-mode .calendar-grid button.calendar-item { background:#080b12; background-color:#080b12; background-image:none; }
 
   .empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; } .empty-state strong { display:block; } .empty-state span { display:block; max-width:280px; line-height:1.5; } .subject-add { margin-bottom:22px; } .settings-actions { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; } .settings-actions .ghost-button { margin:0; }
-.planner-shell.dark-mode { --theme-soft:#080b12; --surface-soft:#080b12; --dark-soft:#080b12; --event-bg:#080b12; }
+.planner-shell.dark-mode { --page-bg:#080d20; --paper:#080d20; --soft:#080d20; --theme-bg:#080d20; --theme-surface:#080d20; --theme-soft:#080d20; --surface-soft:#080d20; --dark-soft:#080d20; --event-bg:#080d20; }
 .planner-shell.dark-mode .week-view,
 .planner-shell.dark-mode .calendar-grid,
 .planner-shell.dark-mode .calendar-day,
+.planner-shell.dark-mode .calendar-day-head,
 .planner-shell.dark-mode .calendar-grid .calendar-item,
 .planner-shell.dark-mode .calendar-grid .calendar-item:hover,
-.planner-shell.dark-mode .entry-card { background:#080b12 !important; background-color:#080b12 !important; background-image:none !important; box-shadow:none !important; }
+.planner-shell.dark-mode .entry-card { background:#080d20 !important; background-color:#080d20 !important; background-image:none !important; box-shadow:none !important; }
 
 .planner-shell.dark-mode .calendar-day,
 .planner-shell.dark-mode .calendar-grid .calendar-item,
