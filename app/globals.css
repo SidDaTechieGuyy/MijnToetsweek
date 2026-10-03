@@ -226,7 +226,7 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 main.planner-shell.dark-mode .calendar-grid button.calendar-item,
 main.planner-shell.dark-mode .calendar-grid button.calendar-item:hover,
 main.planner-shell.dark-mode .calendar-grid button.entry-card,
-main.planner-shell.dark-mode .calendar-grid button.entry-card:hover { background:#080b12 !important; background-color:#080b12 !important; background-image:none !important; }
+main.planner-shell.dark-mode .calendar-grid button.entry-card:hover { background:var(--event-surface,#080b12) !important; background-color:var(--event-surface,#080b12) !important; background-image:none !important; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
 .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent); }
 .theme-swatch-dot { width:16px; height:16px; flex:0 0 auto; border-radius:50%; background:var(--theme-primary,#2563eb); box-shadow:inset -4px 0 var(--theme-secondary,#f97316); }
