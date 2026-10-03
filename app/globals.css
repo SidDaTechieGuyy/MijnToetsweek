@@ -1,10 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
 :root { color-scheme: light; --ink:#17333b; --muted:#71828a; --line:#dce7e5; --paper:#fffdf9; --teal:#2f7f82; --soft:#f3f7f5; --orange:#c87945; }
 * { box-sizing:border-box; }
-body { margin:0; background:#f4f7f4; color:var(--ink); font-family: Arial, Helvetica, sans-serif; }
+body { margin:0; background:#f4f7f4; color:var(--ink); font-family: Inter, Arial, Helvetica, sans-serif; } .week-view .eyebrow { font-weight:700; }
 button,input,select,textarea { font:inherit; }
 button { cursor:pointer; }
 .planner-shell { width:100%; min-height:100vh; padding:0 38px 60px; }
