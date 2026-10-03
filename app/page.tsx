@@ -142,7 +142,17 @@ export default function Page() {
   const importPlan = (file?: File) => { if (!file) return; const reader = new FileReader(); reader.onload = () => { try { const data = JSON.parse(String(reader.result)); setFrom(data.from); setTo(data.to); setEntries(data.entries || []); setPlannerName(data.plannerName || 'Mijn toetsweek'); setAvailableSubjects(data.subjects || defaultSubjects); setSelectedDate(data.from) } catch { alert('Dit bestand kon niet worden gelezen.') } }; reader.readAsText(file) }
   const changeDate = (direction: number) => { const index = Math.max(0, visibleDays.indexOf(selectedDate)); const nextIndex = Math.min(Math.max(index + direction, 0), visibleDays.length - 1); setSelectedDate(visibleDays[nextIndex] || visibleDays[0] || selectedDate) }
   const toggleFilter = (subject: string) => setSelectedFilters((current) => current.includes(subject) ? current.filter((item) => item !== subject) : [...current, subject])
-  useEffect(() => { if (viewMode !== 'week') return; const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'ArrowLeft') shiftWeek(-1); if (event.key === 'ArrowRight') shiftWeek(1) }; window.addEventListener('keydown', onKeyDown); return () => window.removeEventListener('keydown', onKeyDown) }, [viewMode])
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return
+      event.preventDefault()
+      if (viewMode === 'week') shiftWeek(event.key === 'ArrowLeft' ? -1 : 1)
+      else changeDate(event.key === 'ArrowLeft' ? -1 : 1)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [viewMode, selectedDate, from, to, weekOffset])
 
   if (!isHydrated) {
     return <main className="planner-shell loading-screen" aria-live="polite" aria-busy="true">
