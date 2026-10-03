@@ -149,6 +149,20 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell.dark-mode.theme-sunset,.planner-shell.dark-mode.theme-slate { --theme-button-text:#172000; }
 .planner-shell.dark-mode.theme-midnight,.planner-shell.dark-mode.theme-royal,.planner-shell.dark-mode.theme-ember,.planner-shell.dark-mode.theme-ocean,.planner-shell.dark-mode.theme-forest,.planner-shell.dark-mode.theme-rose,.planner-shell.dark-mode.theme-arctic,.planner-shell.dark-mode.theme-mono { --theme-button-text:#160b05; }
 
+/* Light mode uses both palette colors too: primary CTA plus secondary filters, dates, and cards. */
+.planner-shell:not(.dark-mode) .add-button { background:var(--teal) !important; color:#fff !important; border-color:var(--teal) !important; box-shadow:none !important; }
+.planner-shell:not(.dark-mode) .filter-row button.filter-active { background:var(--orange) !important; color:#fff !important; }
+.planner-shell:not(.dark-mode) .day-row > span:first-child { background:color-mix(in srgb,var(--orange) 18%,#fff) !important; color:var(--orange) !important; border-color:color-mix(in srgb,var(--orange) 35%,#fff) !important; }
+.planner-shell:not(.dark-mode) .day-row.active > span:first-child { background:var(--orange) !important; color:#fff !important; }
+.planner-shell:not(.dark-mode) .calendar-item,.planner-shell:not(.dark-mode) .entry-card { background:#fff !important; color:var(--ink) !important; border:0 !important; box-shadow:0 0 0 1px color-mix(in srgb,var(--orange) 28%,var(--line)), 0 3px 10px rgb(15 23 42 / 8%) !important; }
+.planner-shell:not(.dark-mode) .calendar-item strong,.planner-shell:not(.dark-mode) .entry-card strong { color:var(--orange) !important; }
+.planner-shell:not(.dark-mode) .calendar-item span,.planner-shell:not(.dark-mode) .entry-card span { color:var(--teal) !important; }
+.planner-shell.theme-midnight:not(.dark-mode) { --teal:#3730a3; --orange:#6366f1; --cta:#3730a3; --theme-bg:#eef2ff; --theme-surface:#fff; --theme-soft:#e0e7ff; --theme-line:#c7d2fe; }
+.planner-shell.theme-forest:not(.dark-mode) { --teal:#15803d; --orange:#d97706; }
+.planner-shell.theme-ocean:not(.dark-mode) { --teal:#2563eb; --orange:#f43f5e; }
+.planner-shell.theme-slate:not(.dark-mode) { --teal:#0891b2; --orange:#65a30d; }
+
+
 .theme-swatch { display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:var(--soft); color:var(--ink); font-size:11px; text-align:left; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
 .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent); }
