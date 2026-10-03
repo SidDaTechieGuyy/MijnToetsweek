@@ -162,6 +162,25 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell.theme-ocean:not(.dark-mode) { --teal:#2563eb; --orange:#f43f5e; }
 .planner-shell.theme-slate:not(.dark-mode) { --teal:#0891b2; --orange:#65a30d; }
 
+/* Refined light themes: calm surfaces, one strong primary, one intentional secondary. */
+.planner-shell:not(.dark-mode).theme-ocean { --teal:#2563eb; --orange:#e11d48; --theme-bg:#f5f8ff; --theme-surface:#ffffff; --theme-soft:#edf3ff; --theme-line:#d5e1f5; --cta:#2563eb; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-midnight { --teal:#3730a3; --orange:#6366f1; --theme-bg:#f4f5ff; --theme-surface:#ffffff; --theme-soft:#eceeff; --theme-line:#d9dcf7; --cta:#3730a3; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-ember { --teal:#c2410c; --orange:#be123c; --theme-bg:#fff8f6; --theme-surface:#ffffff; --theme-soft:#fff0ed; --theme-line:#f3d5d0; --cta:#c2410c; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-forest { --teal:#15803d; --orange:#b45309; --theme-bg:#f5faf6; --theme-surface:#ffffff; --theme-soft:#edf7ef; --theme-line:#d2e8d6; --cta:#15803d; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-royal { --teal:#7e22ce; --orange:#c026d3; --theme-bg:#fbf7ff; --theme-surface:#ffffff; --theme-soft:#f5eaff; --theme-line:#e5d3f5; --cta:#7e22ce; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-slate { --teal:#0e7490; --orange:#65a30d; --theme-bg:#f3fbfc; --theme-surface:#ffffff; --theme-soft:#e8f7f8; --theme-line:#cde7e9; --cta:#0e7490; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-rose { --teal:#be123c; --orange:#db2777; --theme-bg:#fff7fa; --theme-surface:#ffffff; --theme-soft:#ffedf4; --theme-line:#f3d2df; --cta:#be123c; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-sunset { --teal:#b45309; --orange:#ca8a04; --theme-bg:#fffbf2; --theme-surface:#ffffff; --theme-soft:#fff5d9; --theme-line:#f1dfb1; --cta:#b45309; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-arctic { --teal:#0369a1; --orange:#7c3aed; --theme-bg:#f3faff; --theme-surface:#ffffff; --theme-soft:#e8f5ff; --theme-line:#cce5f6; --cta:#0369a1; --cta-text:#fff; }
+.planner-shell:not(.dark-mode).theme-mono { --teal:#334155; --orange:#64748b; --theme-bg:#f6f7f9; --theme-surface:#ffffff; --theme-soft:#eef1f4; --theme-line:#d9dee5; --cta:#334155; --cta-text:#fff; }
+.planner-shell:not(.dark-mode) .topbar { background:transparent !important; }
+.planner-shell:not(.dark-mode) .add-button { background:var(--cta) !important; color:var(--cta-text) !important; border-color:var(--cta) !important; }
+.planner-shell:not(.dark-mode) .filter-row button.filter-active { background:color-mix(in srgb,var(--orange) 16%,#fff) !important; color:var(--orange) !important; border:1px solid color-mix(in srgb,var(--orange) 35%,#fff) !important; }
+.planner-shell:not(.dark-mode) .calendar-day-head { background:color-mix(in srgb,var(--teal) 8%,#fff) !important; color:var(--teal) !important; }
+.planner-shell:not(.dark-mode) .calendar-item,.planner-shell:not(.dark-mode) .entry-card { background:#fff !important; color:var(--ink) !important; border:1px solid color-mix(in srgb,var(--orange) 28%,#d9dee5) !important; box-shadow:none !important; }
+.planner-shell:not(.dark-mode) .calendar-item strong,.planner-shell:not(.dark-mode) .entry-card strong { color:var(--orange) !important; }
+.planner-shell:not(.dark-mode) .calendar-item span,.planner-shell:not(.dark-mode) .entry-card span { color:var(--teal) !important; }
+
 
 .theme-swatch { display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:var(--soft); color:var(--ink); font-size:11px; text-align:left; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
