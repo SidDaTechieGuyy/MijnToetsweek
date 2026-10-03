@@ -221,7 +221,7 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 
 .planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card { background:color-mix(in srgb,var(--teal) 18%,var(--dark-bg)) !important; border:1px solid color-mix(in srgb,var(--teal) 55%,var(--dark-line)) !important; color:var(--dark-text) !important; box-shadow:none !important; }
 .planner-shell.dark-mode .calendar-item strong,.planner-shell.dark-mode .entry-card strong,.planner-shell.dark-mode .calendar-item span,.planner-shell.dark-mode .entry-card span { color:var(--teal) !important; }
-.planner-shell.dark-mode .calendar-item.type-leren { background:color-mix(in srgb,var(--dark-bg) 78%,#000) !important; border:1px solid color-mix(in srgb,var(--teal) 62%,var(--dark-line)) !important; color:var(--dark-text) !important; box-shadow:none !important; }
+.planner-shell.dark-mode .calendar-item.type-leren { background:var(--dark-bg) !important; border:1px solid color-mix(in srgb,var(--teal) 62%,var(--dark-line)) !important; color:var(--dark-text) !important; box-shadow:none !important; }
 .planner-shell.dark-mode .calendar-item.type-leren strong,.planner-shell.dark-mode .calendar-item.type-leren span { color:var(--teal) !important; }
 .planner-shell.dark-mode.theme-midnight .calendar-item.type-leren { background:#0b1538 !important; border-color:#3d56b3 !important; }
 .planner-shell.dark-mode.theme-midnight .calendar-item.type-leren strong,.planner-shell.dark-mode.theme-midnight .calendar-item.type-leren span { color:#a5b4fc !important; }
