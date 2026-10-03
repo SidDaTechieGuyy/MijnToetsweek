@@ -150,8 +150,8 @@ export default function Page() {
       if (viewMode === 'week') shiftWeek(event.key === 'ArrowLeft' ? -1 : 1)
       else changeDate(event.key === 'ArrowLeft' ? -1 : 1)
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('keydown', onKeyDown, true)
+    return () => document.removeEventListener('keydown', onKeyDown, true)
   }, [viewMode, selectedDate, from, to, weekOffset])
 
   if (!isHydrated) {
