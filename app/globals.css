@@ -60,7 +60,7 @@ button { cursor:pointer; }
   .onboarding-subject-input input { flex:1; }
   .onboarding-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
   .onboarding-chips button { border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:999px; padding:6px 10px; font-size:12px; }
-  .onboarding-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:28px; }
+  .onboarding-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:28px; } .onboarding-actions-right { display:flex; align-items:center; gap:8px; }
   .onboarding-theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin:20px 0; }
   .onboarding-theme-grid button { display:flex; align-items:center; gap:9px; border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:10px; padding:10px; text-align:left; font-size:12px; }
   .onboarding-theme-grid button.selected { border-color:var(--teal); box-shadow:0 0 0 2px color-mix(in srgb, var(--teal) 18%, transparent); }
