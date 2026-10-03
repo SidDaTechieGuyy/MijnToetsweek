@@ -29,7 +29,7 @@ export default function Page() {
   const [modal, setModal] = useState(false)
   const [editing, setEditing] = useState<Entry | null>(null)
   const [selectedWeekEntry, setSelectedWeekEntry] = useState<Entry | null>(null)
-  const [viewMode, setViewMode] = useState<'day' | 'week'>('day')
+  const [viewMode, setViewMode] = useState<'day' | 'week'>('week')
   const [weekOffset, setWeekOffset] = useState(0)
   const [showPeriod, setShowPeriod] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
