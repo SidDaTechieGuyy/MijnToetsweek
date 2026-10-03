@@ -101,6 +101,26 @@ button { cursor:pointer; }
 .planner-shell.dark-mode .modal input,.planner-shell.dark-mode .modal select,.planner-shell.dark-mode .modal textarea { background:var(--surface-soft) !important; color:var(--theme-text) !important; border-color:var(--theme-line) !important; }
 .planner-shell.dark-mode .modal .theme-swatch { background:var(--surface-soft) !important; color:var(--theme-text) !important; }
 
+/* Dark mode uses darker variants of each theme's own hue, with explicit contrast. */
+body:has(.planner-shell.dark-mode) { background:#070a10 !important; color:#eef4ff !important; }
+.planner-shell.dark-mode { background:var(--dark-bg,#070a10) !important; color:var(--dark-text,#eef4ff) !important; }
+.planner-shell.dark-mode.theme-ocean { --dark-bg:#070d19; --dark-surface:#0d1a2d; --dark-soft:#12243b; --dark-line:#29486d; --dark-text:#e8f1ff; --dark-muted:#9eb4d2; }
+.planner-shell.dark-mode.theme-midnight { --dark-bg:#0b0a18; --dark-surface:#15132b; --dark-soft:#201b3d; --dark-line:#443a72; --dark-text:#f0edff; --dark-muted:#b4acd5; }
+.planner-shell.dark-mode.theme-ember { --dark-bg:#160b07; --dark-surface:#28130b; --dark-soft:#3a1d11; --dark-line:#754329; --dark-text:#fff1e8; --dark-muted:#d9a88c; }
+.planner-shell.dark-mode.theme-forest { --dark-bg:#07130d; --dark-surface:#10241a; --dark-soft:#173725; --dark-line:#326b4a; --dark-text:#eafff0; --dark-muted:#9ac4aa; }
+.planner-shell.dark-mode.theme-royal { --dark-bg:#10091b; --dark-surface:#1c1130; --dark-soft:#291949; --dark-line:#563b82; --dark-text:#f6efff; --dark-muted:#c0a9dc; }
+.planner-shell.dark-mode.theme-slate { --dark-bg:#07131a; --dark-surface:#102530; --dark-soft:#173b4a; --dark-line:#327187; --dark-text:#e9fbff; --dark-muted:#9dc4cf; }
+.planner-shell.dark-mode.theme-rose { --dark-bg:#180910; --dark-surface:#2b121d; --dark-soft:#401b2c; --dark-line:#813d58; --dark-text:#fff0f4; --dark-muted:#d4a0b1; }
+.planner-shell.dark-mode.theme-sunset { --dark-bg:#170e05; --dark-surface:#281905; --dark-soft:#3a270b; --dark-line:#75511c; --dark-text:#fff8e8; --dark-muted:#d5b980; }
+.planner-shell.dark-mode.theme-arctic { --dark-bg:#06121d; --dark-surface:#0d2335; --dark-soft:#143c55; --dark-line:#2d6d91; --dark-text:#e9f7ff; --dark-muted:#9ec8df; }
+.planner-shell.dark-mode.theme-mono { --dark-bg:#0a0c10; --dark-surface:#151922; --dark-soft:#212936; --dark-line:#3b485b; --dark-text:#f0f3f7; --dark-muted:#aeb8c7; }
+.planner-shell.dark-mode .topbar,.planner-shell.dark-mode .week-view,.planner-shell.dark-mode .day-view,.planner-shell.dark-mode .control-card,.planner-shell.dark-mode .modal { background:var(--dark-surface) !important; color:var(--dark-text) !important; border-color:var(--dark-line) !important; }
+.planner-shell.dark-mode .calendar-day,.planner-shell.dark-mode .calendar-day-head,.planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card,.planner-shell.dark-mode .day-row,.planner-shell.dark-mode .modal input,.planner-shell.dark-mode .modal select,.planner-shell.dark-mode .modal textarea,.planner-shell.dark-mode .modal .theme-swatch { background:var(--dark-soft) !important; color:var(--dark-text) !important; border-color:var(--dark-line) !important; }
+.planner-shell.dark-mode .intro,.planner-shell.dark-mode .week-range,.planner-shell.dark-mode .stats span,.planner-shell.dark-mode .muted { color:var(--dark-muted) !important; }
+.planner-shell.dark-mode .ghost-button,.planner-shell.dark-mode .outline-button,.planner-shell.dark-mode .today-button,.planner-shell.dark-mode .back-to-week,.planner-shell.dark-mode .icon-button { background:var(--dark-soft) !important; color:var(--dark-text) !important; border-color:var(--dark-line) !important; }
+.planner-shell.dark-mode .add-button,.planner-shell.dark-mode .primary-button { background:var(--orange) !important; color:#160b05 !important; border-color:var(--orange) !important; }
+.planner-shell.dark-mode .modal-backdrop { background:rgb(0 0 0 / 78%) !important; }
+
 .theme-swatch { display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:var(--soft); color:var(--ink); font-size:11px; text-align:left; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
 .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent); }
