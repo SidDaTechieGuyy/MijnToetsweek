@@ -29,6 +29,23 @@ button { cursor:pointer; }
 .dark-mode .ghost-button:hover,.dark-mode .outline-button:hover,.dark-mode .today-button:hover,.dark-mode .back-to-week:hover,.dark-mode .icon-button:hover { background:#1d272a; border-color:#496064; color:#f1f5f4; }
 .dark-mode .add-button:hover,.dark-mode .primary-button:hover { background:#82c8c3; color:#071012; }
 .dark-mode .filter-row button:hover { background:#1d272a; color:#d6e6e4; }
+
+/* Event cards inherit the active theme page surface in every theme. */
+body:has(.dark-mode) .calendar-item,
+body:has(.dark-mode) .calendar-item:hover,
+body:has(.dark-mode) .entry-card,
+body:has(.dark-mode) .entry-card:hover,
+body:has(.dark-mode) .entry-card.type-toets,
+.planner-shell.dark-mode .calendar-item,
+.planner-shell.dark-mode .calendar-item:hover,
+.planner-shell.dark-mode .entry-card,
+.planner-shell.dark-mode .entry-card:hover { background:var(--dark-bg,#080b12) !important; background-color:var(--dark-bg,#080b12) !important; background-image:none !important; }
+
+/* Keep every event card on the active theme page surface, including type-specific rules. */
+html body .planner-shell.dark-mode .calendar-item,
+html body .planner-shell.dark-mode .calendar-item:hover,
+html body .planner-shell.dark-mode .entry-card,
+html body .planner-shell.dark-mode .entry-card:hover { background:var(--dark-bg) !important; background-color:var(--dark-bg) !important; background-image:none !important; }
 .dark-mode .filter-row button.filter-active { background:#dcebea; color:#0d2426; border-color:#dcebea; }
 .dark-mode .calendar-item:hover,.dark-mode .entry-card:hover { background:#202c2f; border-color:#466267; box-shadow:none; transform:none; }
 .dark-mode .brand-mark { color:#071012; }
@@ -228,6 +245,13 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .dark-mode.theme-midnight .topbar,.dark-mode.theme-royal .topbar,.dark-mode.theme-ember .topbar,.dark-mode.theme-sunset .topbar,.dark-mode.theme-forest .topbar,.dark-mode.theme-slate .topbar,.dark-mode.theme-rose .topbar,.dark-mode.theme-arctic .topbar,.dark-mode.theme-mono .topbar,.dark-mode.theme-ocean .topbar { background:var(--theme-bg) !important; border-color:var(--theme-line); }
 .dark-mode.theme-midnight .week-view,.dark-mode.theme-midnight .day-view,.dark-mode.theme-midnight .control-card,.dark-mode.theme-midnight .day-row,.dark-mode.theme-midnight .modal,.dark-mode.theme-midnight .modal-card,.dark-mode.theme-royal .week-view,.dark-mode.theme-royal .day-view,.dark-mode.theme-royal .control-card,.dark-mode.theme-royal .day-row,.dark-mode.theme-royal .modal,.dark-mode.theme-royal .modal-card,.dark-mode.theme-ember .week-view,.dark-mode.theme-ember .day-view,.dark-mode.theme-ember .control-card,.dark-mode.theme-ember .day-row,.dark-mode.theme-ember .modal,.dark-mode.theme-ember .modal-card,.dark-mode.theme-sunset .week-view,.dark-mode.theme-sunset .day-view,.dark-mode.theme-sunset .control-card,.dark-mode.theme-sunset .day-row,.dark-mode.theme-sunset .modal,.dark-mode.theme-sunset .modal-card,.dark-mode.theme-forest .week-view,.dark-mode.theme-forest .day-view,.dark-mode.theme-forest .control-card,.dark-mode.theme-forest .day-row,.dark-mode.theme-forest .modal,.dark-mode.theme-forest .modal-card,.dark-mode.theme-slate .week-view,.dark-mode.theme-slate .day-view,.dark-mode.theme-slate .control-card,.dark-mode.theme-slate .day-row,.dark-mode.theme-slate .modal,.dark-mode.theme-slate .modal-card,.dark-mode.theme-rose .week-view,.dark-mode.theme-rose .day-view,.dark-mode.theme-rose .control-card,.dark-mode.theme-rose .day-row,.dark-mode.theme-rose .modal,.dark-mode.theme-rose .modal-card,.dark-mode.theme-arctic .week-view,.dark-mode.theme-arctic .day-view,.dark-mode.theme-arctic .control-card,.dark-mode.theme-arctic .day-row,.dark-mode.theme-arctic .modal,.dark-mode.theme-arctic .modal-card,.dark-mode.theme-mono .week-view,.dark-mode.theme-mono .day-view,.dark-mode.theme-mono .control-card,.dark-mode.theme-mono .day-row,.dark-mode.theme-mono .modal,.dark-mode.theme-mono .modal-card,.dark-mode.theme-ocean .week-view,.dark-mode.theme-ocean .day-view,.dark-mode.theme-ocean .control-card,.dark-mode.theme-ocean .day-row,.dark-mode.theme-ocean .modal,.dark-mode.theme-ocean .modal-card { background:var(--theme-surface); border-color:var(--theme-line); }
 .dark-mode.theme-midnight .calendar-day,.dark-mode.theme-midnight .calendar-day-head,.dark-mode.theme-midnight .calendar-item,.dark-mode.theme-midnight .entry-card,.dark-mode.theme-royal .calendar-day,.dark-mode.theme-royal .calendar-day-head,.dark-mode.theme-royal .calendar-item,.dark-mode.theme-royal .entry-card,.dark-mode.theme-ember .calendar-day,.dark-mode.theme-ember .calendar-day-head,.dark-mode.theme-ember .calendar-item,.dark-mode.theme-ember .entry-card,.dark-mode.theme-sunset .calendar-day,.dark-mode.theme-sunset .calendar-day-head,.dark-mode.theme-sunset .calendar-item,.dark-mode.theme-sunset .entry-card,.dark-mode.theme-forest .calendar-day,.dark-mode.theme-forest .calendar-day-head,.dark-mode.theme-forest .calendar-item,.dark-mode.theme-forest .entry-card,.dark-mode.theme-slate .calendar-day,.dark-mode.theme-slate .calendar-day-head,.dark-mode.theme-slate .calendar-item,.dark-mode.theme-slate .entry-card,.dark-mode.theme-rose .calendar-day,.dark-mode.theme-rose .calendar-day-head,.dark-mode.theme-rose .calendar-item,.dark-mode.theme-rose .entry-card,.dark-mode.theme-arctic .calendar-day,.dark-mode.theme-arctic .calendar-day-head,.dark-mode.theme-arctic .calendar-item,.dark-mode.theme-arctic .entry-card,.dark-mode.theme-mono .calendar-day,.dark-mode.theme-mono .calendar-day-head,.dark-mode.theme-mono .calendar-item,.dark-mode.theme-mono .entry-card,.dark-mode.theme-ocean .calendar-day,.dark-mode.theme-ocean .calendar-day-head,.dark-mode.theme-ocean .calendar-item,.dark-mode.theme-ocean .entry-card { background:var(--theme-soft); border-color:var(--theme-line); }
+
+html body .planner-shell.dark-mode .calendar-item,
+html body .planner-shell.dark-mode .calendar-item:hover,
+html body .planner-shell.dark-mode .entry-card,
+html body .planner-shell.dark-mode .entry-card:hover,
+html body .planner-shell.dark-mode .entry-card.type-toets,
+html body .planner-shell.dark-mode[class*="theme-"] .calendar-item.type-leren { background:var(--dark-bg) !important; background-color:var(--dark-bg) !important; background-image:none !important; }
 
 
   .empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; } .empty-state strong { display:block; } .empty-state span { display:block; max-width:280px; line-height:1.5; } .subject-add { margin-bottom:22px; } .settings-actions { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; } .settings-actions .ghost-button { margin:0; }
