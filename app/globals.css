@@ -184,9 +184,9 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell:not(.dark-mode).theme-slate { --teal:#0e7490; --orange:#65a30d; --theme-bg:#f3fbfc; --theme-surface:#ffffff; --theme-soft:#e8f7f8; --theme-line:#cde7e9; --cta:#0e7490; --cta-text:#fff; }
 .planner-shell:not(.dark-mode).theme-rose { --teal:#be123c; --orange:#db2777; --theme-bg:#fff7fa; --theme-surface:#ffffff; --theme-soft:#ffedf4; --theme-line:#f3d2df; --cta:#be123c; --cta-text:#fff; }
 .planner-shell:not(.dark-mode).theme-sunset { --teal:#b45309; --orange:#ca8a04; --theme-bg:#fffaf0; --theme-surface:#ffffff; --theme-soft:#fff1c7; --theme-line:#e7c875; --cta:#b45309; --cta-text:#fff; --calendar-head:#fff7e8; --calendar-cell:#fff3cf; --event-bg:#ffffff; --event-border:#d6a84f; --event-text:#7c4a03; }
-.planner-shell:not(.dark-mode).theme-sunset .calendar-grid { background:#e7c875 !important; border-color:#d6ad55 !important; }
-.planner-shell:not(.dark-mode).theme-sunset .calendar-day { background:#fff3cf !important; border-color:#e7c875 !important; }
-.planner-shell:not(.dark-mode).theme-sunset .calendar-day-head { background:#fff7e8 !important; color:#8a5200 !important; border-color:#e7c875 !important; }
+.planner-shell:not(.dark-mode).theme-sunset .calendar-grid { background:#fff3cf !important; border-color:#e0bd68 !important; }
+.planner-shell:not(.dark-mode).theme-sunset .calendar-day,.planner-shell:not(.dark-mode).theme-sunset .calendar-day-head { background:#fff3cf !important; border-color:#e0bd68 !important; }
+.planner-shell:not(.dark-mode).theme-sunset .calendar-day-head { color:#8a5200 !important; }
 .planner-shell:not(.dark-mode).theme-sunset .calendar-item,.planner-shell:not(.dark-mode).theme-sunset .entry-card { background:#ffffff !important; border:1px solid #d6a84f !important; color:#7c4a03 !important; box-shadow:none !important; }
 .planner-shell:not(.dark-mode).theme-arctic { --teal:#0369a1; --orange:#7c3aed; --theme-bg:#f3faff; --theme-surface:#ffffff; --theme-soft:#e8f5ff; --theme-line:#cce5f6; --cta:#0369a1; --cta-text:#fff; }
 .planner-shell:not(.dark-mode).theme-mono { --teal:#334155; --orange:#64748b; --theme-bg:#f6f7f9; --theme-surface:#ffffff; --theme-soft:#eef1f4; --theme-line:#d9dee5; --cta:#334155; --cta-text:#fff; }
