@@ -44,7 +44,7 @@ export default function Page() {
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [onboardingComplete, setOnboardingComplete] = useState(false)
   const [onboardingStep, setOnboardingStep] = useState(1)
-  const [onboardingSubjects, setOnboardingSubjects] = useState<string[]>([])
+  const [onboardingSubjects, setOnboardingSubjects] = useState<string[]>(defaultSubjects)
   const [onboardingTheme, setOnboardingTheme] = useState('ocean')
   const [onboardingDarkMode, setOnboardingDarkMode] = useState(false)
 
