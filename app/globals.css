@@ -264,7 +264,16 @@ html body:has(.dark-mode) .calendar-items > button.calendar-item:hover { backgro
 
   .empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; } .empty-state strong { display:block; } .empty-state span { display:block; max-width:280px; line-height:1.5; } .subject-add { margin-bottom:22px; } .settings-actions { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; } .settings-actions .ghost-button { margin:0; }
 .planner-shell.dark-mode { --theme-soft:#080b12; --surface-soft:#080b12; --dark-soft:#080b12; --event-bg:#080b12; }
+.planner-shell.dark-mode .week-view,
+.planner-shell.dark-mode .calendar-grid,
+.planner-shell.dark-mode .calendar-day,
 .planner-shell.dark-mode .calendar-grid .calendar-item,
-.planner-shell.dark-mode .calendar-grid .calendar-item:hover { background:var(--page-bg) !important; background-color:var(--page-bg) !important; background-image:none !important; border-color:var(--page-bg) !important; border-left-color:var(--teal) !important; box-shadow:none !important; }
+.planner-shell.dark-mode .calendar-grid .calendar-item:hover,
+.planner-shell.dark-mode .entry-card { background:#080b12 !important; background-color:#080b12 !important; background-image:none !important; box-shadow:none !important; }
+
+.planner-shell.dark-mode .calendar-day,
+.planner-shell.dark-mode .calendar-grid .calendar-item,
+.planner-shell.dark-mode .calendar-grid .calendar-item:hover,
+.planner-shell.dark-mode .entry-card { border-color:#26344a !important; }
 
 @media (max-width:600px) { .planner-shell { padding:0 14px 35px; } .topbar { height:64px; } .top-actions .ghost-button { padding:8px; font-size:0; } .top-actions .ghost-button svg { margin:0; } h1 { font-size:43px; } .intro { font-size:13px; } .control-card { padding:16px; } .date-controls { display:grid; grid-template-columns:1fr 16px 1fr; gap:7px; } .date-controls label { min-width:0; } .date-controls select { grid-column:1/-1; } .arrow { align-self:end; padding-bottom:12px; } .day-view { padding:20px 15px; } .day-nav { gap:5px; } .today-button { font-size:10px; } .filter-row { gap:3px; } .filter-row button:not(.add-button) { padding:5px 6px; } .add-button { width:100%; justify-content:center; margin:5px 0 0; } .entry-card { padding:12px 9px; } .entry-line { margin-right:10px; } .entry-time { width:48px; } .entry-content h3 { font-size:13px; } .form-grid { grid-template-columns:1fr; } .form-grid .full { grid-column:auto; } .modal { padding:20px; } }
