@@ -153,17 +153,6 @@ export default function Page() {
     else changeDate(event.key === 'ArrowLeft' ? -1 : 1)
   }
   const toggleFilter = (subject: string) => setSelectedFilters((current) => current.includes(subject) ? current.filter((item) => item !== subject) : [...current, subject])
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return
-      event.preventDefault()
-      if (viewMode === 'week') shiftWeek(event.key === 'ArrowLeft' ? -1 : 1)
-      else changeDate(event.key === 'ArrowLeft' ? -1 : 1)
-    }
-    document.addEventListener('keydown', onKeyDown, true)
-    return () => document.removeEventListener('keydown', onKeyDown, true)
-  }, [viewMode, selectedDate, from, to, weekOffset])
 
   if (!isHydrated) {
     return <main className="planner-shell loading-screen" aria-live="polite" aria-busy="true">
