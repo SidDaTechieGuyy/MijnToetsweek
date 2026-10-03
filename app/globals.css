@@ -76,6 +76,19 @@ button { cursor:pointer; }
 .planner-shell.dark-mode .calendar-day,.planner-shell.dark-mode .calendar-day-head,.planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card,.planner-shell.dark-mode .day-row,.planner-shell.dark-mode .modal input,.planner-shell.dark-mode .modal select,.planner-shell.dark-mode .modal textarea { background:var(--theme-soft,#111c2d) !important; color:var(--ink,#eef4ff); border-color:var(--theme-line,#263c5b); }
 .planner-shell.dark-mode .modal .theme-swatch { background:var(--theme-soft,#111c2d); color:var(--ink,#eef4ff); border-color:var(--theme-line,#263c5b); }
 .planner-shell.dark-mode .modal .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb,var(--orange) 25%,transparent); }
+
+/* Settings icon dots are intentionally single-tone; this does not alter planner colors. */
+.modal .theme-swatch .theme-swatch-dot { background:var(--swatch-color) !important; background-image:none !important; box-shadow:none !important; }
+.modal .theme-swatch.theme-ocean { --swatch-color:#2563eb; }
+.modal .theme-swatch.theme-midnight { --swatch-color:#3730a3; }
+.modal .theme-swatch.theme-ember { --swatch-color:#c2410c; }
+.modal .theme-swatch.theme-forest { --swatch-color:#15803d; }
+.modal .theme-swatch.theme-royal { --swatch-color:#9333ea; }
+.modal .theme-swatch.theme-slate { --swatch-color:#0891b2; }
+.modal .theme-swatch.theme-rose { --swatch-color:#be123c; }
+.modal .theme-swatch.theme-sunset { --swatch-color:#b45309; }
+.modal .theme-swatch.theme-arctic { --swatch-color:#0369a1; }
+.modal .theme-swatch.theme-mono { --swatch-color:#334155; }
 .planner-shell.dark-mode .modal h2,.planner-shell.dark-mode .modal p,.planner-shell.dark-mode .modal label,.planner-shell.dark-mode .modal span { color:var(--ink,#eef4ff); }
 .planner-shell.dark-mode .modal .eyebrow { color:var(--orange); }
 .planner-shell.dark-mode .modal-backdrop { background:rgb(2 6 12 / 72%); }
