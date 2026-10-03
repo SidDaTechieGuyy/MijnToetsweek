@@ -173,6 +173,17 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell:not(.dark-mode).theme-sunset { --teal:#b45309; --orange:#ca8a04; --theme-bg:#fffbf2; --theme-surface:#ffffff; --theme-soft:#fff5d9; --theme-line:#f1dfb1; --cta:#b45309; --cta-text:#fff; }
 .planner-shell:not(.dark-mode).theme-arctic { --teal:#0369a1; --orange:#7c3aed; --theme-bg:#f3faff; --theme-surface:#ffffff; --theme-soft:#e8f5ff; --theme-line:#cce5f6; --cta:#0369a1; --cta-text:#fff; }
 .planner-shell:not(.dark-mode).theme-mono { --teal:#334155; --orange:#64748b; --theme-bg:#f6f7f9; --theme-surface:#ffffff; --theme-soft:#eef1f4; --theme-line:#d9dee5; --cta:#334155; --cta-text:#fff; }
+
+/* Single-tone theme system: the active theme accent is used everywhere. */
+.planner-shell { --orange:var(--teal) !important; --cta:var(--teal) !important; --event-border:var(--teal) !important; --event-text:var(--teal) !important; }
+.planner-shell:not(.dark-mode) .add-button,.planner-shell:not(.dark-mode) .filter-row button.filter-active,.planner-shell:not(.dark-mode) .day-row.active > span:first-child { background:var(--teal) !important; color:#fff !important; border-color:var(--teal) !important; }
+.planner-shell:not(.dark-mode) .day-row > span:first-child { background:color-mix(in srgb,var(--teal) 12%,#fff) !important; color:var(--teal) !important; border-color:color-mix(in srgb,var(--teal) 28%,#fff) !important; }
+.planner-shell:not(.dark-mode) .calendar-item,.planner-shell:not(.dark-mode) .entry-card { background:#fff !important; color:var(--teal) !important; border:1px solid color-mix(in srgb,var(--teal) 28%,#d9dee5) !important; box-shadow:none !important; }
+.planner-shell:not(.dark-mode) .calendar-item strong,.planner-shell:not(.dark-mode) .entry-card strong,.planner-shell:not(.dark-mode) .calendar-item span,.planner-shell:not(.dark-mode) .entry-card span { color:var(--teal) !important; }
+.planner-shell.dark-mode .add-button,.planner-shell.dark-mode .filter-row button.filter-active,.planner-shell.dark-mode .day-row.active > span:first-child { background:var(--teal) !important; color:#fff !important; border-color:var(--teal) !important; }
+.planner-shell.dark-mode .day-row > span:first-child { background:color-mix(in srgb,var(--teal) 22%,var(--dark-soft)) !important; color:var(--teal) !important; border-color:color-mix(in srgb,var(--teal) 55%,var(--dark-line)) !important; }
+.planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card { background:color-mix(in srgb,var(--teal) 12%,var(--dark-surface)) !important; color:var(--dark-text) !important; border:1px solid color-mix(in srgb,var(--teal) 48%,var(--dark-line)) !important; box-shadow:none !important; }
+.planner-shell.dark-mode .calendar-item strong,.planner-shell.dark-mode .entry-card strong,.planner-shell.dark-mode .calendar-item span,.planner-shell.dark-mode .entry-card span { color:var(--teal) !important; }
 .planner-shell:not(.dark-mode) .topbar { background:transparent !important; }
 .planner-shell:not(.dark-mode) .add-button { background:var(--cta) !important; color:var(--cta-text) !important; border-color:var(--cta) !important; }
 .planner-shell:not(.dark-mode) .filter-row button.filter-active { background:color-mix(in srgb,var(--orange) 16%,#fff) !important; color:var(--orange) !important; border:1px solid color-mix(in srgb,var(--orange) 35%,#fff) !important; }
