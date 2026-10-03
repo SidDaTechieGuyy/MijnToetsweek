@@ -48,9 +48,10 @@ export default function Page() {
       if (saved) {
         const data = JSON.parse(saved)
         const cleanName = (value?: string) => (value || 'Mijn toetsweek').replace(/toetsweekss/gi, 'toetsweek')
+        const normalizeEntries = (value: unknown): Entry[] => Array.isArray(value) ? value.map((entry) => ({ ...(entry as Entry), estimatedTime: typeof (entry as Entry).estimatedTime === 'string' ? (entry as Entry).estimatedTime.trim() : '' })) : []
         const savedPeriods: Period[] = Array.isArray(data.periods) && data.periods.length > 0
-          ? data.periods.map((period: Period) => ({ ...period, name: cleanName(period.name), entries: Array.isArray(period.entries) ? period.entries : [] }))
-          : (data.from ? [{ id: data.activePeriodId || uid(), name: cleanName(data.plannerName), from: data.from, to: data.to, entries: Array.isArray(data.entries) ? data.entries : [] }] : [])
+          ? data.periods.map((period: Period) => ({ ...period, name: cleanName(period.name), entries: normalizeEntries(period.entries) }))
+          : (data.from ? [{ id: data.activePeriodId || uid(), name: cleanName(data.plannerName), from: data.from, to: data.to, entries: normalizeEntries(data.entries) }] : [])
         setPeriods(savedPeriods)
         const active = savedPeriods.find((period) => period.id === data.activePeriodId) || savedPeriods[0]
         if (active) { setActivePeriodId(active.id); setFrom(active.from); setTo(active.to); setEntries(active.entries); setPlannerName(active.name) }
@@ -114,7 +115,7 @@ export default function Page() {
 
   const openNewEntry = (date = selectedDate) => { setSelectedDate(date); setEditing(null); setModal(true) }
   const saveEntry = (value: Omit<Entry, 'id'> & { id?: string }) => {
-    const nextEntry = { ...value, id: value.id || uid() } as Entry
+    const nextEntry = { ...value, estimatedTime: value.estimatedTime?.trim() || '', id: value.id || uid() } as Entry
     setEntries((current) => {
       const nextEntries = value.id ? current.map((entry) => entry.id === value.id ? nextEntry : entry) : [...current, nextEntry]
       const nextPeriods = periods.map((period) => period.id === activePeriodId ? { ...period, name: plannerName, from, to, entries: nextEntries } : period)
