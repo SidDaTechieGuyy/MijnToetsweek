@@ -267,6 +267,8 @@ html body .planner-shell.dark-mode .entry-card,
 html body .planner-shell.dark-mode .entry-card:hover,
 html body .planner-shell.dark-mode .entry-card.type-toets,
 html body .planner-shell.dark-mode[class*="theme-"] .calendar-item.type-leren { background:var(--dark-bg) !important; background-color:var(--dark-bg) !important; background-image:none !important; }
+html body .planner-shell.dark-mode .week-detail-panel { height:auto; min-height:0; align-self:stretch; background:var(--dark-bg) !important; background-color:var(--dark-bg) !important; background-image:none !important; border-color:var(--dark-line) !important; color:var(--dark-text) !important; }
+html body .planner-shell.dark-mode .week-detail-panel.type-leren { background:var(--dark-bg) !important; }
 
 
   .empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; } .empty-state strong { display:block; } .empty-state span { display:block; max-width:280px; line-height:1.5; } .subject-add { margin-bottom:22px; } .settings-actions { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; } .settings-actions .ghost-button { margin:0; }
