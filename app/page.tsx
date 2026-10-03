@@ -9,7 +9,7 @@ type Period = { id: string; name: string; from: string; to: string; entries: Ent
 
 const subjectColors: Record<string, string> = { Engels: '#2f7f82', Geschiedenis: '#c87945', Frans: '#7d6ca8', Biologie: '#5d9272', Latijn: '#a75d6d', Nederlands: '#3d73a8', Wiskunde: '#b68c3f', Aardrijkskunde: '#6b8e96', Algemeen: '#7d8790' }
 const defaultSubjects = Object.keys(subjectColors).filter((subject) => subject !== 'Algemeen')
-const colorThemes = [['ocean', 'Ocean Blue'], ['midnight', 'Midnight Violet'], ['ember', 'Ember Orange'], ['forest', 'Forest Mint'], ['royal', 'Royal Purple'], ['slate', 'Slate Cyan'], ['rose', 'Rose Quartz'], ['sunset', 'Sunset Gold'], ['arctic', 'Arctic Sky'], ['mono', 'Monochrome']] as const
+const colorThemes = [['ocean', 'Ocean Blue'], ['midnight', 'Indigo Night'], ['ember', 'Burnt Coral'], ['forest', 'Forest Mint'], ['royal', 'Electric Orchid'], ['slate', 'Slate Cyan'], ['rose', 'Rose Quartz'], ['sunset', 'Golden Hour'], ['arctic', 'Arctic Sky'], ['mono', 'Monochrome']] as const
 const uid = () => Math.random().toString(36).slice(2, 10)
 const pad = (n: number) => String(n).padStart(2, '0')
 const toDate = (value: string) => new Date(`${value}T12:00:00`)
