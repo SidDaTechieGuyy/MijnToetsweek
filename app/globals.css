@@ -83,6 +83,24 @@ button { cursor:pointer; }
 .planner-shell.dark-mode .add-button,.planner-shell.dark-mode .primary-button { background:var(--orange); color:#170d05; }
 @media (max-width:640px) { .modal-backdrop { padding:8px; } .modal { max-height:calc(100vh - 16px); padding:18px !important; } .theme-grid { grid-template-columns:1fr; } }
 
+/* Final contrast contract: every active theme owns the full visual system. */
+.planner-shell { --surface-strong:var(--theme-surface,var(--paper)); --surface-soft:var(--theme-soft,var(--soft)); --theme-text:var(--ink); --theme-muted:var(--muted); }
+.planner-shell:not(.dark-mode) { color:var(--theme-text) !important; background:var(--theme-bg,#f7f9fc) !important; }
+.planner-shell:not(.dark-mode) .topbar,.planner-shell:not(.dark-mode) .week-view,.planner-shell:not(.dark-mode) .day-view,.planner-shell:not(.dark-mode) .control-card,.planner-shell:not(.dark-mode) .modal { background:var(--surface-strong) !important; color:var(--theme-text) !important; }
+.planner-shell:not(.dark-mode) .calendar-day,.planner-shell:not(.dark-mode) .calendar-day-head,.planner-shell:not(.dark-mode) .calendar-item,.planner-shell:not(.dark-mode) .entry-card,.planner-shell:not(.dark-mode) .day-row { background:var(--surface-soft) !important; color:var(--theme-text) !important; }
+.planner-shell.dark-mode { color:var(--theme-text) !important; background:var(--theme-bg,#080b12) !important; }
+.planner-shell.dark-mode .topbar,.planner-shell.dark-mode .week-view,.planner-shell.dark-mode .day-view,.planner-shell.dark-mode .control-card,.planner-shell.dark-mode .modal { background:var(--surface-strong) !important; color:var(--theme-text) !important; }
+.planner-shell.dark-mode .calendar-day,.planner-shell.dark-mode .calendar-day-head,.planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card,.planner-shell.dark-mode .day-row { background:var(--surface-soft) !important; color:var(--theme-text) !important; }
+.planner-shell .intro,.planner-shell .week-range,.planner-shell .stats span,.planner-shell .control-title span { color:var(--theme-muted) !important; }
+.planner-shell .ghost-button,.planner-shell .today-button,.planner-shell .outline-button,.planner-shell .back-to-week,.planner-shell .icon-button { background:var(--surface-soft) !important; color:var(--theme-text) !important; border-color:var(--theme-line,var(--line)) !important; }
+.planner-shell .ghost-button:hover,.planner-shell .today-button:hover,.planner-shell .outline-button:hover,.planner-shell .back-to-week:hover,.planner-shell .icon-button:hover { background:color-mix(in srgb,var(--teal) 18%,var(--surface-soft)) !important; color:var(--theme-text) !important; border-color:var(--teal) !important; }
+.planner-shell .add-button,.planner-shell .primary-button { background:var(--orange) !important; color:#17100b !important; border-color:var(--orange) !important; }
+.planner-shell .add-button:hover,.planner-shell .primary-button:hover { background:color-mix(in srgb,var(--orange) 82%,white) !important; color:#17100b !important; }
+.planner-shell .filter-row button.filter-active { background:var(--teal) !important; color:#fff !important; border-color:var(--teal) !important; }
+.planner-shell.dark-mode .modal-backdrop { background:rgb(2 6 12 / 82%) !important; }
+.planner-shell.dark-mode .modal input,.planner-shell.dark-mode .modal select,.planner-shell.dark-mode .modal textarea { background:var(--surface-soft) !important; color:var(--theme-text) !important; border-color:var(--theme-line) !important; }
+.planner-shell.dark-mode .modal .theme-swatch { background:var(--surface-soft) !important; color:var(--theme-text) !important; }
+
 .theme-swatch { display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:var(--soft); color:var(--ink); font-size:11px; text-align:left; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
 .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent); }
