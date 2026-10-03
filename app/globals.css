@@ -221,7 +221,8 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 
 .planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card { background:color-mix(in srgb,var(--teal) 18%,var(--dark-bg)) !important; border:1px solid color-mix(in srgb,var(--teal) 55%,var(--dark-line)) !important; color:var(--dark-text) !important; box-shadow:none !important; }
 .planner-shell.dark-mode .calendar-item strong,.planner-shell.dark-mode .entry-card strong,.planner-shell.dark-mode .calendar-item span,.planner-shell.dark-mode .entry-card span { color:var(--teal) !important; }
-.planner-shell.dark-mode .calendar-item.type-leren { background:var(--theme-bg) !important; border:0 !important; color:var(--dark-text) !important; box-shadow:none !important; }
+.calendar-grid { grid-template-columns:repeat(7,minmax(180px,1fr)); overflow-x:auto; overflow-y:hidden; }
+.planner-shell.dark-mode .calendar-item,.planner-shell.dark-mode .entry-card,.planner-shell.dark-mode .calendar-item.type-leren { background:var(--dark-bg) !important; background-color:var(--dark-bg) !important; border:1px solid color-mix(in srgb,var(--teal) 55%,var(--dark-line)) !important; color:var(--dark-text) !important; box-shadow:none !important; }
 
 /* Keep dark event cards on the page surface after all light-card rules. */
 body:has(.planner-shell.dark-mode) .planner-shell.dark-mode .calendar-item.type-leren,
