@@ -130,6 +130,19 @@ body:has(.planner-shell.dark-mode) .calendar-grid, body:has(.planner-shell.dark-
 body:has(.planner-shell.dark-mode) .add-button, body:has(.planner-shell.dark-mode) .primary-button { background:var(--orange) !important; color:#160b05 !important; }
 body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-mode) .outline-button, body:has(.planner-shell.dark-mode) .today-button, body:has(.planner-shell.dark-mode) .back-to-week, body:has(.planner-shell.dark-mode) .icon-button { background:var(--dark-soft,#12243b) !important; color:var(--dark-text,#e8f1ff) !important; border-color:var(--dark-line,#29486d) !important; }
 
+/* Theme-aware CTA and planning-date badges. */
+.planner-shell .add-button { background:var(--orange) !important; color:var(--theme-button-text,#fff) !important; border-color:var(--orange) !important; box-shadow:0 4px 12px color-mix(in srgb,var(--orange) 24%,transparent); }
+.planner-shell .add-button svg { color:currentColor; }
+.planner-shell .day-row > span:first-child { background:color-mix(in srgb,var(--teal) 22%,var(--surface-soft,var(--soft))) !important; color:var(--teal) !important; border:1px solid color-mix(in srgb,var(--teal) 35%,transparent); }
+.planner-shell .day-row.active > span:first-child { background:var(--orange) !important; color:var(--theme-button-text,#fff) !important; border-color:var(--orange); }
+.planner-shell.dark-mode .add-button { color:#160b05 !important; }
+.planner-shell.dark-mode .day-row > span:first-child { background:color-mix(in srgb,var(--teal) 25%,var(--dark-soft)) !important; color:var(--dark-text) !important; border-color:color-mix(in srgb,var(--teal) 60%,var(--dark-line)); }
+.planner-shell.dark-mode .day-row.active > span:first-child { background:var(--orange) !important; color:#160b05 !important; border-color:var(--orange); }
+.planner-shell.theme-sunset,.planner-shell.theme-slate { --theme-button-text:#172000; }
+.planner-shell.theme-midnight,.planner-shell.theme-royal,.planner-shell.theme-ember,.planner-shell.theme-ocean,.planner-shell.theme-forest,.planner-shell.theme-rose,.planner-shell.theme-arctic,.planner-shell.theme-mono { --theme-button-text:#fff; }
+.planner-shell.dark-mode.theme-sunset,.planner-shell.dark-mode.theme-slate { --theme-button-text:#172000; }
+.planner-shell.dark-mode.theme-midnight,.planner-shell.dark-mode.theme-royal,.planner-shell.dark-mode.theme-ember,.planner-shell.dark-mode.theme-ocean,.planner-shell.dark-mode.theme-forest,.planner-shell.dark-mode.theme-rose,.planner-shell.dark-mode.theme-arctic,.planner-shell.dark-mode.theme-mono { --theme-button-text:#160b05; }
+
 .theme-swatch { display:flex; align-items:center; gap:8px; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:var(--soft); color:var(--ink); font-size:11px; text-align:left; }
 .theme-swatch:hover { border-color:var(--teal); background:color-mix(in srgb, var(--teal) 8%, var(--paper)); }
 .theme-swatch.selected { border-color:var(--orange); box-shadow:0 0 0 2px color-mix(in srgb, var(--orange) 22%, transparent); }
