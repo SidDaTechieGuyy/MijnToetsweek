@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Toetsweek planner',
   description: 'Plan je toetsen, leerwerk en dagelijkse studietijd in één rustig overzicht.',
   generator: 'v0.app',
+  verification: {
+    google: 'GyavsJWb500_2Vnz0Vk8y-4SgcydkYDWk9drqyuIfD4',
+  },
   icons: {
     icon: [
       {
