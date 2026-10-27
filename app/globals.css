@@ -304,4 +304,12 @@ html body .planner-shell.dark-mode .week-detail-panel { height:calc(100% - 22px)
 
 
   .empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; } .empty-state strong { display:block; } .empty-state span { display:block; max-width:280px; line-height:1.5; } .subject-add { margin-bottom:22px; } .settings-actions { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; } .settings-actions .ghost-button { margin:0; }
+  .calendar-sidebar { display:flex; flex-direction:column; gap:16px; }
+  .mini-calendar, .subject-sidebar { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 6px 16px #0b12200d; margin:0; }
+  .subject-sidebar { border-top:1px solid var(--line); }
+  .calendar-main { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 8px 20px #193f350a; }
+  .week-view, .week-view > .day-header { background:transparent; border:0; border-radius:0; box-shadow:none; padding-left:0; padding-right:0; }
+  .day-view > .day-header, .day-view > .week-detail-panel { background:transparent; border:0; box-shadow:none; }
+  @media (max-width:900px) { .calendar-workspace { grid-template-columns:1fr; } .calendar-sidebar { display:grid; grid-template-columns:1fr 1fr; } .calendar-main { padding:12px; } }
+
 @media (max-width:600px) { .planner-shell { padding:0 14px 35px; } .topbar { height:64px; } .top-actions .ghost-button { padding:8px; font-size:0; } .top-actions .ghost-button svg { margin:0; } h1 { font-size:43px; } .intro { font-size:13px; } .control-card { padding:16px; } .date-controls { display:grid; grid-template-columns:1fr 16px 1fr; gap:7px; } .date-controls label { min-width:0; } .date-controls select { grid-column:1/-1; } .arrow { align-self:end; padding-bottom:12px; } .day-view { padding:20px 15px; } .day-nav { gap:5px; } .today-button { font-size:10px; } .filter-row { gap:3px; } .filter-row button:not(.add-button) { padding:5px 6px; } .add-button { width:100%; justify-content:center; margin:5px 0 0; } .entry-card { padding:12px 9px; } .entry-line { margin-right:10px; } .entry-time { width:48px; } .entry-content h3 { font-size:13px; } .form-grid { grid-template-columns:1fr; } .form-grid .full { grid-column:auto; } .modal { padding:20px; } }
