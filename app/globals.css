@@ -305,3 +305,45 @@ html body .planner-shell.dark-mode .week-detail-panel { height:calc(100% - 22px)
 
   .empty-state { display:flex; flex-direction:column; align-items:center; gap:8px; } .empty-state strong { display:block; } .empty-state span { display:block; max-width:280px; line-height:1.5; } .subject-add { margin-bottom:22px; } .settings-actions { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; } .settings-actions .ghost-button { margin:0; }
 @media (max-width:600px) { .planner-shell { padding:0 14px 35px; } .topbar { height:64px; } .top-actions .ghost-button { padding:8px; font-size:0; } .top-actions .ghost-button svg { margin:0; } h1 { font-size:43px; } .intro { font-size:13px; } .control-card { padding:16px; } .date-controls { display:grid; grid-template-columns:1fr 16px 1fr; gap:7px; } .date-controls label { min-width:0; } .date-controls select { grid-column:1/-1; } .arrow { align-self:end; padding-bottom:12px; } .day-view { padding:20px 15px; } .day-nav { gap:5px; } .today-button { font-size:10px; } .filter-row { gap:3px; } .filter-row button:not(.add-button) { padding:5px 6px; } .add-button { width:100%; justify-content:center; margin:5px 0 0; } .entry-card { padding:12px 9px; } .entry-line { margin-right:10px; } .entry-time { width:48px; } .entry-content h3 { font-size:13px; } .form-grid { grid-template-columns:1fr; } .form-grid .full { grid-column:auto; } .modal { padding:20px; } }
+
+/* Theme-aware acrylic surfaces. Keep calendar entries on their semantic colors. */
+@media screen {
+  main.planner-shell, .planner-shell[class*="theme-"] {
+    --glass-base: var(--theme-surface, var(--paper));
+    --glass-fill: color-mix(in srgb, var(--glass-base) 78%, transparent);
+    --glass-edge: color-mix(in srgb, var(--theme-line, var(--line)) 76%, white);
+    --glass-shadow: 0 10px 32px rgb(21 35 57 / 9%), inset 0 1px 0 rgb(255 255 255 / 32%);
+    background-image:
+      radial-gradient(ellipse at 5% 8%, color-mix(in srgb, var(--theme-primary, var(--teal)) 23%, transparent), transparent 55%),
+      radial-gradient(ellipse at 96% 56%, color-mix(in srgb, var(--theme-secondary, var(--teal)) 19%, transparent), transparent 62%) !important;
+  }
+
+  .planner-shell.dark-mode {
+    --glass-edge: color-mix(in srgb, var(--theme-line) 83%, white);
+    --glass-shadow: 0 12px 36px rgb(0 0 0 / 23%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  }
+
+  body .planner-shell[class] :is(.topbar, .control-card, .week-view, .week-detail-panel, .day-view, .modal) {
+    background: var(--glass-fill, var(--paper)) !important;
+    border-color: var(--glass-edge, var(--line)) !important;
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(115%);
+    backdrop-filter: blur(18px) saturate(115%);
+  }
+
+  body .planner-shell[class] .topbar {
+    box-shadow: inset 0 -1px 0 var(--glass-edge, var(--line));
+  }
+
+  body .planner-shell[class] .modal {
+    --glass-fill: color-mix(in srgb, var(--glass-base) 93%, transparent);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body .planner-shell[class] :is(.topbar, .control-card, .week-view, .week-detail-panel, .day-view, .modal) {
+    background: var(--theme-surface, var(--paper)) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
