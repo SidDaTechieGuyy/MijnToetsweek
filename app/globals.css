@@ -320,7 +320,7 @@ html body .planner-shell.dark-mode .week-detail-panel { height:calc(100% - 22px)
 
 html body .planner-shell.dark-mode .week-view,
 html body .planner-shell.dark-mode .calendar-main { background:transparent !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; }
-html body .planner-shell .week-view { background:var(--theme-bg, transparent) !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; }
+html body main.planner-shell:not(.dark-mode).week-view, html body main.planner-shell:not(.dark-mode) > section.week-view { background:var(--theme-bg, transparent) !important; background-image:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; }
 html body .planner-shell .calendar-workspace,
 html body .planner-shell .calendar-main { background:transparent !important; border:0 !important; box-shadow:none !important; }
 html body .planner-shell .calendar-workspace { gap:28px; }
