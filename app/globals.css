@@ -294,7 +294,14 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell:not(.dark-mode) .topbar { background:transparent !important; }
 .planner-shell:not(.dark-mode) .add-button { background:var(--cta) !important; color:var(--cta-text) !important; border-color:var(--cta) !important; }
 .planner-shell:not(.dark-mode) .filter-row button.filter-active { background:color-mix(in srgb,var(--orange) 16%,#fff) !important; color:var(--orange) !important; border:1px solid color-mix(in srgb,var(--orange) 35%,#fff) !important; }
-.planner-shell:not(.dark-mode) .calendar-day-head { background:color-mix(in srgb,var(--teal) 8%,#fff) !important; color:var(--teal) !important; }
+.planner-shell:not(.dark-mode) .calendar-day-head { background:var(--calendar-cell,var(--theme-soft)) !important; color:var(--teal) !important; }
+.planner-shell:not(.dark-mode) .calendar-day,
+.planner-shell:not(.dark-mode) .calendar-day.today,
+.planner-shell:not(.dark-mode) .calendar-day.today .calendar-day-head { background:var(--calendar-cell,var(--theme-soft)) !important; }
+.planner-shell.dark-mode .calendar-day,
+.planner-shell.dark-mode .calendar-day-head,
+.planner-shell.dark-mode .calendar-day.today,
+.planner-shell.dark-mode .calendar-day.today .calendar-day-head { background:var(--dark-soft) !important; }
 .planner-shell:not(.dark-mode) .calendar-item,.planner-shell:not(.dark-mode) .entry-card { background:#fff !important; color:var(--ink) !important; border:1px solid color-mix(in srgb,var(--orange) 28%,#d9dee5) !important; box-shadow:none !important; }
 .planner-shell:not(.dark-mode) .calendar-item strong,.planner-shell:not(.dark-mode) .entry-card strong { color:var(--orange) !important; }
 .planner-shell:not(.dark-mode) .calendar-item span,.planner-shell:not(.dark-mode) .entry-card span { color:var(--teal) !important; }
