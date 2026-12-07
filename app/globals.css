@@ -244,24 +244,7 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell.dark-mode .day-row > span:first-child { background:color-mix(in srgb,var(--teal) 25%,var(--dark-soft)) !important; color:var(--dark-text) !important; border-color:color-mix(in srgb,var(--teal) 60%,var(--dark-line)); }
 .planner-shell.dark-mode .day-row.active > span:first-child { background:var(--orange) !important; color:#160b05 !important; border-color:var(--orange); }
 
-/* Arctic week view sits flush under the filters with tighter top padding. */
-.planner-shell.theme-arctic > .week-view { margin-top:0; padding-top:20px; }
 
-/* Today's date and its header are one continuous highlight in either theme. */
-body:has(.planner-shell:not(.dark-mode)) .calendar-day.today {
-  --today-highlight: color-mix(in srgb, var(--teal) 18%, var(--surface-soft, var(--soft)));
-  background: var(--today-highlight) !important;
-}
-body:has(.planner-shell:not(.dark-mode)) .calendar-day.today .calendar-day-head {
-  background: var(--today-highlight) !important;
-}
-body:has(.planner-shell.dark-mode) .calendar-day.today {
-  --today-highlight: color-mix(in srgb, var(--teal) 24%, var(--dark-soft, #12243b));
-  background: var(--today-highlight) !important;
-}
-body:has(.planner-shell.dark-mode) .calendar-day.today .calendar-day-head {
-  background: var(--today-highlight) !important;
-}
 .planner-shell.theme-ocean { --cta:#2563eb; --cta-text:#fff; } .planner-shell.theme-midnight { --teal:#3730a3; --orange:#6366f1; --cta:#3730a3; --cta-text:#fff; --theme-bg:#eef2ff; --theme-surface:#ffffff; --theme-soft:#e0e7ff; --theme-line:#c7d2fe; --event-bg:#c7d2fe; --event-border:#818cf8; --event-text:#1e1b4b; } .planner-shell.theme-ember { --cta:#c2410c; --cta-text:#fff; } .planner-shell.theme-forest { --cta:#15803d; --cta-text:#fff; } .planner-shell.theme-royal { --cta:#9333ea; --cta-text:#fff; } .planner-shell.theme-slate { --cta:#0891b2; --cta-text:#fff; } .planner-shell.theme-rose { --cta:#e11d48; --cta-text:#fff; } .planner-shell.theme-sunset { --cta:#ca8a04; --cta-text:#172000; } .planner-shell.theme-arctic { --cta:#0284c7; --cta-text:#fff; } .planner-shell.theme-mono { --cta:#475569; --cta-text:#fff; }
 .planner-shell.dark-mode.theme-ocean { --cta:#60a5fa; --cta-text:#07111f; } .planner-shell.dark-mode.theme-midnight { --cta:#818cf8; --cta-text:#080d20; } .planner-shell.dark-mode.theme-ember { --cta:#fdba74; --cta-text:#210909; } .planner-shell.dark-mode.theme-forest { --cta:#bef264; --cta-text:#07130d; } .planner-shell.dark-mode.theme-royal { --cta:#f0abfc; --cta-text:#19091f; } .planner-shell.dark-mode.theme-slate { --cta:#22d3ee; --cta-text:#07131a; } .planner-shell.dark-mode.theme-rose { --cta:#fda4af; --cta-text:#180910; } .planner-shell.dark-mode.theme-sunset { --cta:#fef08a; --cta-text:#1b1504; } .planner-shell.dark-mode.theme-arctic { --cta:#38bdf8; --cta-text:#06121d; } .planner-shell.dark-mode.theme-mono { --cta:#cbd5e1; --cta-text:#0a0c10; }
 .planner-shell.theme-sunset,.planner-shell.theme-slate { --theme-button-text:#172000; }
@@ -368,6 +351,33 @@ body:has(.planner-shell.dark-mode) { background:var(--dark-bg) !important; color
 .planner-shell.dark-mode .eyebrow,.planner-shell.dark-mode .stats strong,.planner-shell.dark-mode .brand span,.planner-shell.dark-mode .calendar-icon,.planner-shell.dark-mode .empty-mark { color:var(--teal) !important; }
 .planner-shell.dark-mode .add-button,.planner-shell.dark-mode .primary-button { background:var(--teal) !important; color:#fff !important; border-color:var(--teal) !important; }
 .planner-shell.dark-mode .filter-row button.filter-active { background:color-mix(in srgb,var(--teal) 22%,var(--dark-soft)) !important; color:var(--dark-text) !important; border-color:color-mix(in srgb,var(--teal) 46%,var(--dark-line)) !important; }
+
+/* Keep the planner content directly on the page instead of inside a panel. */
+body:has(main.planner-shell:not(.dark-mode)) main.planner-shell > section.week-view,
+body:has(main.planner-shell.dark-mode) main.planner-shell > section.week-view {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0;
+  box-shadow:none !important;
+  margin-top:0;
+  padding:26px 0 30px;
+}
+
+/* Keep today's date and its header highlighted as one continuous column. */
+body:has(.planner-shell:not(.dark-mode)) .calendar-day.today {
+  --today-highlight:color-mix(in srgb,var(--teal) 18%,var(--surface-soft,var(--soft)));
+  background:var(--today-highlight) !important;
+}
+body:has(.planner-shell:not(.dark-mode)) .calendar-day.today .calendar-day-head {
+  background:var(--today-highlight) !important;
+}
+body:has(.planner-shell.dark-mode) .calendar-day.today {
+  --today-highlight:color-mix(in srgb,var(--teal) 24%,var(--dark-soft,#12243b));
+  background:var(--today-highlight) !important;
+}
+body:has(.planner-shell.dark-mode) .calendar-day.today .calendar-day-head {
+  background:var(--today-highlight) !important;
+}
 .planner-shell.dark-mode .calendar-day.today .calendar-day-head { background:color-mix(in srgb,var(--teal) 15%,var(--dark-soft)) !important; }
 .planner-shell.dark-mode .type-toets { background:var(--dark-soft) !important; border-color:var(--dark-line) !important; }
 .planner-shell.dark-mode .calendar-item:hover,.planner-shell.dark-mode .entry-card:hover,.planner-shell.dark-mode .ghost-button:hover,.planner-shell.dark-mode .outline-button:hover,.planner-shell.dark-mode .today-button:hover,.planner-shell.dark-mode .back-to-week:hover,.planner-shell.dark-mode .icon-button:hover { background:color-mix(in srgb,var(--teal) 14%,var(--dark-soft)) !important; color:var(--dark-text) !important; border-color:color-mix(in srgb,var(--teal) 42%,var(--dark-line)) !important; }
