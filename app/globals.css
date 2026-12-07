@@ -330,3 +330,9 @@ body:has(.planner-shell.dark-mode) { background:var(--dark-bg) !important; color
 .planner-shell.dark-mode .type-toets { background:var(--dark-soft) !important; border-color:var(--dark-line) !important; }
 .planner-shell.dark-mode .calendar-item:hover,.planner-shell.dark-mode .entry-card:hover,.planner-shell.dark-mode .ghost-button:hover,.planner-shell.dark-mode .outline-button:hover,.planner-shell.dark-mode .today-button:hover,.planner-shell.dark-mode .back-to-week:hover,.planner-shell.dark-mode .icon-button:hover { background:color-mix(in srgb,var(--teal) 14%,var(--dark-soft)) !important; color:var(--dark-text) !important; border-color:color-mix(in srgb,var(--teal) 42%,var(--dark-line)) !important; }
 .planner-shell.dark-mode .modal-backdrop { background:rgb(0 0 0 / 68%) !important; }
+
+/* Let the weekly planner sit directly on the page surface. */
+body:has(.planner-shell:not(.dark-mode)) .week-view,
+body:has(.planner-shell.dark-mode) .week-view { background:transparent !important; border:0 !important; border-radius:0; box-shadow:none !important; padding:26px 0 30px; }
+.planner-shell:not(.dark-mode) .calendar-day.today { background:color-mix(in srgb,var(--teal) 9%,var(--theme-soft,#f4f7fb)) !important; }
+.planner-shell.dark-mode .calendar-day.today { background:color-mix(in srgb,var(--teal) 11%,var(--dark-soft)) !important; }
