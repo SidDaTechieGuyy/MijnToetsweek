@@ -131,29 +131,6 @@ html body .planner-shell.dark-mode .entry-card:hover { background:var(--dark-bg)
 .dark-mode .calendar-item { border-left-color:var(--teal); }
 .dark-mode .entry-card.type-toets { border-left-color:var(--teal); }
 .dark-mode .eyebrow,.dark-mode .stats strong { color:var(--orange); }
-
-/* The weekly planner is page content, not a nested card. */
-.planner-shell .week-view {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 26px 0 30px;
-}
-
-/* Keep today's full calendar column distinct in both color schemes. */
-.planner-shell .calendar-day.today {
-  background: color-mix(in srgb, var(--teal) 8%, var(--paper));
-}
-.planner-shell .calendar-day.today .calendar-day-head {
-  background: color-mix(in srgb, var(--teal) 16%, var(--paper));
-}
-.dark-mode .planner-shell .calendar-day.today {
-  background: color-mix(in srgb, var(--teal) 15%, #111c2d);
-}
-.dark-mode .planner-shell .calendar-day.today .calendar-day-head {
-  background: color-mix(in srgb, var(--teal) 24%, #15243a);
-}
 .modal-backdrop { padding:16px; overflow-y:auto; align-items:flex-start; } .modal { width:min(560px,100%); max-height:calc(100vh - 32px); overflow-y:auto; margin:auto; } .theme-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .settings-section { min-width:0; }
 
 /* Theme surfaces and contrast are intentionally scoped to the active planner theme. */
