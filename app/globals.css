@@ -244,6 +244,9 @@ body:has(.planner-shell.dark-mode) .ghost-button, body:has(.planner-shell.dark-m
 .planner-shell.dark-mode .day-row > span:first-child { background:color-mix(in srgb,var(--teal) 25%,var(--dark-soft)) !important; color:var(--dark-text) !important; border-color:color-mix(in srgb,var(--teal) 60%,var(--dark-line)); }
 .planner-shell.dark-mode .day-row.active > span:first-child { background:var(--orange) !important; color:#160b05 !important; border-color:var(--orange); }
 
+/* Arctic week view sits flush under the filters with tighter top padding. */
+.planner-shell.theme-arctic > .week-view { margin-top:0; padding-top:20px; }
+
 /* Today's date and its header are one continuous highlight in either theme. */
 body:has(.planner-shell:not(.dark-mode)) .calendar-day.today {
   --today-highlight: color-mix(in srgb, var(--teal) 18%, var(--surface-soft, var(--soft)));
