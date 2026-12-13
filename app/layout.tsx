@@ -46,12 +46,7 @@ export const metadata: Metadata = {
     google: 'GyavsJWb500_2Vnz0Vk8y-4SgcydkYDWk9drqyuIfD4',
   },
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
-    apple: '/apple-icon.png',
+    apple: '/calendar-touch.png',
   },
 }
 
