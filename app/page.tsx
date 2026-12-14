@@ -2,7 +2,7 @@
 
 import { usePlannerDrag } from './use-planner-drag'
 import { LanguageContext, LanguageSwitch, translations, useLanguage, type Language } from './language'
-import { createContext, useContext, type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useContext, type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { MousePointer2, Pause, Play, RotateCcw, Waves, Droplets, Leaf, Sun, Moon, Flame, Cherry, Flower2, Layers, CalendarDays, ChevronLeft, ChevronRight, Download, FileUp, List, Pencil, Plus, Settings, Trash2, X } from 'lucide-react'
 
 type EntryType = 'leren' | 'toets' | 'notitie'
@@ -129,7 +129,20 @@ function ModePicker({darkMode, onChange}: {darkMode:boolean; onChange:(dark:bool
     )}
   </div>
 }
+function useCompactPlanner() {
+  const [compact, setCompact] = useState(false)
+  useLayoutEffect(() => {
+    const media = window.matchMedia('(max-width: 900px)')
+    const update = () => setCompact(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  return compact
+}
+
 export default function Page() {
+  const compact = useCompactPlanner()
   const [language, setLanguage] = useState<Language>('nl')
   const { t, shortDate } = useMemo(() => translations(language), [language])
   useEffect(() => { document.documentElement.lang = language }, [language])
@@ -156,6 +169,10 @@ export default function Page() {
   const [editing, setEditing] = useState<Entry | null>(null)
   const [selectedWeekEntry, setSelectedWeekEntry] = useState<Entry | null>(null)
   const [viewMode, setViewMode] = useState<'day' | 'week'>('week')
+  const agendaScroll = useRef(0)
+  useLayoutEffect(() => {
+    if (compact) window.scrollTo(0, viewMode === 'day' ? 0 : agendaScroll.current)
+  }, [viewMode, compact])
   const [weekOffset, setWeekOffset] = useState(0)
   const [showPeriod, setShowPeriod] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
@@ -382,11 +399,23 @@ export default function Page() {
   }
   return <LanguageContext.Provider value={languageValue}><SubjectContext.Provider value={colors}><main className={`planner-shell theme-${colorTheme}${darkMode ? ' dark-mode' : ''}`} tabIndex={-1} onKeyDown={handlePlannerKeyDown}>
     <header className="topbar"><Brand theme={colorTheme} /><div className="top-actions"><button className="ghost-button" onClick={() => setShowSettings(true)} aria-label={t('MijnToetsweek beheren')} title={t('MijnToetsweek beheren')}><Settings size={16} /></button></div></header>
-    {viewMode === 'week' ? <section className="week-view"><div className="day-header"><div><h2 className="planner-title">{t('Mijn planning')}</h2><p className="week-range">{shortDate.format(toDate(weekDays[0]))} – {shortDate.format(toDate(weekDays[13]))}</p></div><div className="week-actions"><div className="stats compact-stats"><div><strong>{examCount}</strong><span>{t('toetsen')}</span></div><div><strong>{taskCount}</strong><span>{t('leerwerk')}</span></div></div><button className="icon-button" onClick={() => shiftWeek(-1)} aria-label={t('Vorige week')}><ChevronLeft size={18} /></button><button className="icon-button" onClick={() => shiftWeek(1)} aria-label={t('Volgende week')}><ChevronRight size={18} /></button><button className="add-button" onClick={() => openNewEntry()}><Plus size={16} /> {t('Toevoegen')}</button></div></div><SubjectFilters subjects={[...availableSubjects, 'Algemeen']} selected={selectedFilters} onChange={setSelectedFilters} /><div className="week-layout"><WeekCalendar days={weekDays} today={iso(new Date())} entries={entries.filter(filtered)} onSelectDate={(date) => { setSelectedDate(date); setViewMode('day') }} onAdd={(date) => openNewEntry(date)} onSelectEntry={setSelectedWeekEntry} onMove={moveEntry} />{selectedWeekEntry && <EntryDetails entry={selectedWeekEntry} onEdit={() => { setEditing(selectedWeekEntry); setSelectedDate(selectedWeekEntry.date); setModal(true) }} onClose={() => setSelectedWeekEntry(null)} />}</div></section> : <DayWorkspace entries={entries} selectedDate={selectedDate} setSelectedDate={setSelectedDate}
+    {viewMode === 'week' ? <section className="week-view"><div className="day-header"><div><h2 className="planner-title">{t('Mijn planning')}</h2><p className="week-range">{shortDate.format(toDate(weekDays[0]))} – {shortDate.format(toDate(weekDays[13]))}</p></div><div className="week-actions"><div className="stats compact-stats"><div><strong>{examCount}</strong><span>{t('toetsen')}</span></div><div><strong>{taskCount}</strong><span>{t('leerwerk')}</span></div></div><button className="icon-button" onClick={() => shiftWeek(-1)} aria-label={t('Vorige week')}><ChevronLeft size={18} /></button><button className="icon-button" onClick={() => shiftWeek(1)} aria-label={t('Volgende week')}><ChevronRight size={18} /></button><button className="add-button" onClick={() => openNewEntry()}><Plus size={16} /> {t('Toevoegen')}</button></div></div><SubjectFilters subjects={[...availableSubjects, 'Algemeen']} selected={selectedFilters} onChange={setSelectedFilters} /><div className="week-layout"><WeekCalendar compact={compact} days={weekDays} today={iso(new Date())} entries={entries.filter(filtered)} onSelectDate={(date) => {
+        agendaScroll.current = compact ? window.scrollY : 0
+        setSelectedDate(date)
+        setViewMode('day')
+      }} onAdd={(date) => openNewEntry(date)} onSelectEntry={setSelectedWeekEntry} onMove={moveEntry} />{selectedWeekEntry && <WeekDetails compact={compact} entry={selectedWeekEntry}
+        onEdit={() => {
+          setEditing(selectedWeekEntry)
+          setSelectedDate(selectedWeekEntry.date)
+          if (compact) setSelectedWeekEntry(null)
+          setModal(true)
+        }}
+        onClose={() => setSelectedWeekEntry(null)}
+      />}</div></section> : <DayWorkspace entries={entries} selectedDate={selectedDate} setSelectedDate={setSelectedDate}
       back={() => setViewMode('week')} changeDate={changeDate} openNewEntry={openNewEntry}
       onEdit={(entry) => { setEditing(entry); setModal(true) }} onToggleComplete={toggleEntryComplete} onMove={moveEntry} />}
     {showSettings && <SettingsModal onColor={(name, color) => setSavedColors({ ...colors, [name]: color })} subjects={availableSubjects} newSubject={newSubject} setNewSubject={setNewSubject} setSubjects={(next) => { setSavedColors(assignColors(next, colors)); setAvailableSubjects(next) }} onExport={exportPlan} onImport={() => fileRef.current?.click()} darkMode={darkMode} setDarkMode={setDarkMode} colorTheme={colorTheme} setColorTheme={setColorTheme} onClose={() => setShowSettings(false)} />}<input ref={fileRef} type="file" accept="application/json" hidden onChange={(event) => importPlan(event.target.files?.[0])} />
-    {modal && <EntryModal subjects={availableSubjects} entry={editing} date={selectedDate} defaultType={selectedFilters.length === 1 && selectedFilters[0] === 'Algemeen' ? 'notitie' : 'leren'} onSave={saveEntry} onDelete={editing ? () => removeEntry(editing.id) : undefined} onClose={() => { setModal(false); setEditing(null) }} />}
+    {modal && <EntryModal compact={compact} subjects={availableSubjects} entry={editing} date={selectedDate} defaultType={selectedFilters.length === 1 && selectedFilters[0] === 'Algemeen' ? 'notitie' : 'leren'} onSave={saveEntry} onDelete={editing ? () => removeEntry(editing.id) : undefined} onClose={() => { setModal(false); setEditing(null) }} />}
     <PlannerCredit />
   </main></SubjectContext.Provider></LanguageContext.Provider>
 }
@@ -406,24 +435,81 @@ function DayWorkspace({entries,selectedDate,setSelectedDate,back,changeDate,open
   const eventDays = Array.from(new Set(entries.map((entry) => entry.date).filter((date): date is string => Boolean(date) && date >= iso(new Date())))).sort((a, b) => a.localeCompare(b))
   const dayList = eventDays
   const dayEntries = (date: string) => entries.filter((entry) => entry.date === date).sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER) || a.start.localeCompare(b.start))
+  const dates = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const list = dates.current
+    const active = list?.querySelector<HTMLElement>('.day-row.active')
+    if (!list || !active || list.scrollWidth <= list.clientWidth) return
+    const offset = active.getBoundingClientRect().left - list.getBoundingClientRect().left
+    list.scrollLeft += offset + (active.offsetWidth - list.clientWidth) / 2
+  }, [selectedDate])
   return <div className="workspace"><aside className="sidebar">
       <div className="sidebar-heading">
         <h2 className="planner-title">{t('Mijn planning')}</h2>
         <button className="week-link" onClick={back} aria-label={t('Terug naar weekoverzicht')} title={t('Terug naar weekoverzicht')}>
           <ChevronLeft size={15} />{t('Terug')}
         </button>
-        <span className="count-pill">{eventDays.length}</span></div><div className="day-list">{dayList.map((date) => { const count = dayEntries(date).length; const hasExam = entries.some((entry) => entry.date === date && entry.type === 'toets'); return <button className={`day-row ${selectedDate === date ? 'active' : ''}`} key={date} onClick={() => setSelectedDate(date)}><span className="day-number">{toDate(date).getDate()}</span><span className="day-copy"><strong>{weekday.format(toDate(date))}</strong><small>{shortDate.format(toDate(date))}{hasExam && <b>{t('Toets')}</b>}</small></span><span className="day-count">{count || ''}</span></button> })}</div></aside><section className="day-view"><div className="day-header"><div>{selectedDate === iso(new Date()) && <p className="eyebrow">{t('Vandaag')}</p>}<h2>{longDate.format(toDate(selectedDate))}</h2></div><div className="day-nav"><button onClick={(event) => { event.stopPropagation(); changeDate(-1) }} aria-label={t('Vorige dag')}><ChevronLeft size={18} /></button><button onClick={(event) => { event.stopPropagation(); changeDate(1) }} aria-label={t('Volgende dag')}><ChevronRight size={18} /></button><button className="add-button" onClick={() => openNewEntry()}><Plus size={16} /> {t('Toevoegen')}</button></div></div><DayEntries entries={dayEntries(selectedDate)} onEdit={onEdit} onToggleComplete={onToggleComplete} onMove={onMove} /></section></div>
+        <span className="count-pill">{eventDays.length}</span></div><div className="day-list" ref={dates}>{dayList.map((date) => { const count = dayEntries(date).length; const hasExam = entries.some((entry) => entry.date === date && entry.type === 'toets'); return <button className={`day-row ${selectedDate === date ? 'active' : ''}`} key={date} onClick={() => setSelectedDate(date)}><span className="day-number">{toDate(date).getDate()}</span><span className="day-copy"><strong>{weekday.format(toDate(date))}</strong><small>{shortDate.format(toDate(date))}{hasExam && <b>{t('Toets')}</b>}</small></span><span className="day-count">{count || ''}</span></button> })}</div></aside><section className="day-view"><div className="day-header"><div>{selectedDate === iso(new Date()) && <p className="eyebrow">{t('Vandaag')}</p>}<h2>{longDate.format(toDate(selectedDate))}</h2></div><div className="day-nav"><button onClick={(event) => { event.stopPropagation(); changeDate(-1) }} aria-label={t('Vorige dag')}><ChevronLeft size={18} /></button><button onClick={(event) => { event.stopPropagation(); changeDate(1) }} aria-label={t('Volgende dag')}><ChevronRight size={18} /></button><button className="add-button" onClick={() => openNewEntry()}><Plus size={16} /> {t('Toevoegen')}</button></div></div><DayEntries entries={dayEntries(selectedDate)} onEdit={onEdit} onToggleComplete={onToggleComplete} onMove={onMove} /></section></div>
 }
 
 function DayEntries({ entries, onEdit, onToggleComplete, onMove }: { entries: Entry[]; onEdit: (entry: Entry) => void; onToggleComplete: (id: string) => void; onMove: (entryId: string, date: string, targetId?: string) => void }) { const { t } = useLanguage(); const orderedEntries = [...entries].sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER) || a.start.localeCompare(b.start)); const drag = usePlannerDrag(onMove); return <div className="entry-list" data-drop-date={entries[0]?.date} {...drag}>{orderedEntries.length ? orderedEntries.map((entry) => <EntryCard key={entry.id} entry={entry} onEdit={() => onEdit(entry)} onToggleComplete={onToggleComplete} onMove={onMove} />) : <div className="empty-state"><strong>{t('Nog niets gepland')}</strong><span>{t('Voeg een toets, leerwerk of algemene notitie toe.')}</span></div>}</div> }
 function EntryCard({ entry, onEdit, onToggleComplete, onMove }: { entry: Entry; onEdit: () => void; onToggleComplete?: (id: string) => void; onMove?: (entryId: string, date: string, targetId?: string) => void }) { const { t } = useLanguage(); const colors = useContext(SubjectContext); return <button style={subjectStyle(colors, entry.subject)} className={`entry-card type-${entry.type}${entry.completed ? ' completed' : ''}`} draggable data-entry-id={entry.id} onClick={onEdit}>{onToggleComplete && <input className="entry-check" type="checkbox" checked={Boolean(entry.completed)} aria-label={`${entry.title} ${t('afgerond')}`} onChange={() => onToggleComplete(entry.id)} onClick={(event) => event.stopPropagation()} /> }<div className="entry-content">{entry.type === 'toets' ? <><div className="entry-meta"><span className="type-label">{entry.date === iso(new Date()) ? t('VANDAAG') : t('TOETS')}</span><span className="subject-label toets-subject"><SubjectDot name={entry.subject} />{subjectName(entry.subject,t)}</span></div><h3 className="toets-title">{entry.title}</h3></> : <><div className="entry-meta"><span className="type-label">{entry.type === 'leren' ? t('LEERWERK') : t('ALGEMEEN')}</span><span className="subject-label"><SubjectDot name={entry.subject} />{subjectName(entry.subject,t)}</span></div><h3>{entry.title}</h3></>}{entry.type === 'leren' && <div className="entry-time"><span className="estimated-label">{t('Geschatte tijd:')}</span><span className="estimated-value">{entry.estimatedTime && entry.estimatedTime.trim() ? entry.estimatedTime.trim() : t('Niet opgegeven')}</span></div>}{entry.details && <p>{entry.details}</p>}</div><ChevronRight className="entry-chevron" size={18} /></button> }
 function EntryDetails({ entry, onEdit, onClose }: { entry: Entry; onEdit: () => void; onClose: () => void }) { const { t, longDate } = useLanguage(); return <aside className={`week-detail-panel type-${entry.type}`}><div className="week-detail-head"><div><p className="eyebrow">{entry.date === iso(new Date()) ? t('Vandaag') : entry.type === 'toets' ? t('Toets') : entry.type === 'leren' ? t('Leerwerk') : t('Notitie')}</p><h3>{entry.title}</h3></div><button className="icon-button" onClick={onClose} aria-label={t('Details sluiten')}><X size={15} /></button></div><dl className="week-detail-list"><div><dt>{t('Datum')}</dt><dd>{longDate.format(toDate(entry.date))}</dd></div><div><dt>{t('Geschatte tijd')}</dt><dd>{entry.estimatedTime?.trim() || t('Niet opgegeven')}</dd></div>{entry.type !== 'notitie' && <div><dt>{t('Vak')}</dt><dd>{subjectName(entry.subject,t)}</dd></div>}</dl>{entry.details && <div className="week-detail-notes"><span>Details</span><p>{entry.details}</p></div>}<button className="primary-button week-detail-edit" onClick={onEdit}><Pencil size={14} /> {t('Bewerken')}</button></aside> }
 
-function WeekCalendar({ days, today, entries, onSelectDate, onAdd, onSelectEntry, onMove }: { days: string[]; today: string; entries: Entry[]; onSelectDate: (date: string) => void; onAdd: (date: string) => void; onSelectEntry: (entry: Entry) => void; onMove: (entryId: string, date: string, targetId?: string) => void }) { const { t, weekday } = useLanguage(); const colors = useContext(SubjectContext); const drag = usePlannerDrag(onMove); return <div className="calendar-grid" {...drag}>{days.map((date) => { const items = entries.filter((entry) => entry.date === date); const exams = items.filter((entry) => entry.type === 'toets'); const learning = items.filter((entry) => entry.type === 'leren'); const general = items.filter((entry) => entry.type === 'notitie'); const renderItems = (group: Entry[], isExams: boolean = false) => group.map((entry) => <button style={subjectStyle(colors, entry.subject)} className={`calendar-item type-${entry.type}`} key={entry.id} draggable data-entry-id={entry.id} onClick={(event) => { event.stopPropagation(); onSelectEntry(entry) }}><span>{isExams && <SubjectDot name={entry.subject} />}{isExams ? subjectName(entry.subject,t) : entry.title}</span>{(!isExams || entry.title?.trim()) && <small>{!isExams && <SubjectDot name={entry.subject} />}{isExams ? entry.title : subjectName(entry.subject,t)}</small>}</button>); return <div className={`calendar-day${date === today ? ' today' : ''}`} key={date} data-drop-date={date} onClick={() => onSelectDate(date)}><div className="calendar-day-head" onClick={() => onSelectDate(date)}><strong className={date === today ? 'today-number' : 'calendar-number'}>{toDate(date).getDate()}</strong><span>{weekday.format(toDate(date))}</span><button className="calendar-add" onClick={(event) => { event.stopPropagation(); onAdd(date) }} aria-label={`${t('Item toevoegen op')} ${date}`}><Plus size={14} /></button></div><div className="calendar-items">{items.length ? <>{exams.length > 0 && <div className="calendar-group calendar-group-exams"><span className="calendar-group-label">{t('Toetsen')}</span>{renderItems(exams, true)}</div>}{learning.length > 0 && <div className="calendar-group calendar-group-learning"><span className="calendar-group-label">{t('Leerwerk')}</span>{renderItems(learning)}</div>}{general.length > 0 && <div className="calendar-group calendar-group-general"><span className="calendar-group-label">{t('Algemeen')}</span>{renderItems(general)}</div>}</> : <span className="calendar-empty">—</span>}</div></div>})}</div> }
+// Keep the tour inline, but open real calendar details in a sheet on small screens.
+function WeekDetails({ compact, ...props }: { compact: boolean; entry: Entry; onEdit: () => void; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const sheet = dialog.current
+    if (!sheet) return
+    sheet.showModal()
+    return () => sheet.close()
+  }, [compact])
+
+  if (!compact) return <EntryDetails {...props} />
+  return <dialog ref={dialog} className="detail-sheet" aria-label={props.entry.title}
+    onCancel={props.onClose} onKeyDown={event => event.stopPropagation()}
+    onClick={event => { if (event.target === event.currentTarget) props.onClose() }}>
+    <EntryDetails {...props} />
+  </dialog>
+}
+
+function WeekCalendar({ compact = false, days, today, entries, onSelectDate, onAdd, onSelectEntry, onMove }: { compact?: boolean; days: string[]; today: string; entries: Entry[]; onSelectDate: (date: string) => void; onAdd: (date: string) => void; onSelectEntry: (entry: Entry) => void; onMove: (entryId: string, date: string, targetId?: string) => void }) {
+  const { t, weekday, shortDate, longDate } = useLanguage()
+  const colors = useContext(SubjectContext)
+  const drag = usePlannerDrag(onMove)
+  return <div className="calendar-grid" {...drag}>{days.map((date) => {
+    const items = entries.filter((entry) => entry.date === date)
+    const exams = items.filter((entry) => entry.type === 'toets')
+    const learning = items.filter((entry) => entry.type === 'leren')
+    const general = items.filter((entry) => entry.type === 'notitie')
+    const renderItems = (group: Entry[], isExams: boolean = false) => group.map((entry) =>
+      <button style={subjectStyle(colors, entry.subject)} className={`calendar-item type-${entry.type}`} key={entry.id} draggable data-entry-id={entry.id} onClick={(event) => { event.stopPropagation(); onSelectEntry(entry) }}>
+        <span>{isExams && <SubjectDot name={entry.subject} />}{isExams ? subjectName(entry.subject,t) : entry.title}</span>
+        {(!isExams || entry.title?.trim()) && <small>{!isExams && <SubjectDot name={entry.subject} />}{isExams ? entry.title : subjectName(entry.subject,t)}</small>}
+      </button>)
+    const day = toDate(date)
+    const number = <strong className={date === today ? 'today-number' : 'calendar-number'}>{day.getDate()}</strong>
+    return <div className={`calendar-day${date === today ? ' today' : ''}`} key={date} data-drop-date={date} onClick={() => onSelectDate(date)}>
+      <div className="calendar-day-head">
+        {compact ? <button className="agenda-date" aria-label={longDate.format(day)}>
+          {number}
+          <span>{shortDate.formatToParts(day).find(part => part.type === 'month')?.value}</span>
+          {weekday.format(day)}
+          {date === today && <b>{t('Vandaag')}</b>}
+        </button> : <>{number}<span>{weekday.format(day)}</span></>}
+        <button className="calendar-add" onClick={(event) => { event.stopPropagation(); onAdd(date) }} aria-label={`${t('Item toevoegen op')} ${date}`}><Plus size={14} /></button>
+      </div>
+      <div className="calendar-items">{items.length ? <>{exams.length > 0 && <div className="calendar-group calendar-group-exams"><span className="calendar-group-label">{t('Toetsen')}</span>{renderItems(exams, true)}</div>}
+        {learning.length > 0 && <div className="calendar-group calendar-group-learning"><span className="calendar-group-label">{t('Leerwerk')}</span>{renderItems(learning)}</div>}
+        {general.length > 0 && <div className="calendar-group calendar-group-general"><span className="calendar-group-label">{t('Algemeen')}</span>{renderItems(general)}</div>}</> : <span className="calendar-empty">—</span>}</div>
+    </div>
+  })}</div>
+}
 
 function SettingsModal({ onColor, subjects, newSubject, setNewSubject, setSubjects, onExport, onImport, darkMode, setDarkMode, colorTheme, setColorTheme, onClose }: { onColor: (name: string, color: string) => void; subjects: string[]; newSubject: string; setNewSubject: (value: string) => void; setSubjects: (value: string[]) => void; onExport: () => void; onImport: () => void; darkMode: boolean; setDarkMode: (value: boolean) => void; colorTheme: string; setColorTheme: (value: string) => void; onClose: () => void }) { const { t, replay } = useLanguage(); const colors = useContext(SubjectContext); const add = () => { const value = newSubject.trim(); if (!value || subjects.includes(value)) return; setSubjects([...subjects, value]); setNewSubject('') }; return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><section className="modal"><div className="modal-head"><div><h2>{t('MijnToetsweek beheren')}</h2></div><button className="icon-button" onClick={onClose} aria-label={t('Sluiten')}><X size={18} /></button></div><div className="language-options"><LanguageSwitch /><button type="button" onClick={replay}>{t('Introductie opnieuw bekijken')}</button></div><div className="settings-section"><p className="eyebrow">{t('Vakken beheren')}</p><div className="subject-list">{subjects.map((subject) => <div className="subject-manage-row" key={subject}><label className="subject-color-label"><input type="color" aria-label={`${t('Kleur voor')} ${subjectName(subject,t)}`} value={colors[subject]} onChange={(event) => onColor(subject, event.target.value)} />{subjectName(subject,t)}</label><button onClick={() => setSubjects(subjects.filter((item) => item !== subject))} aria-label={`${subjectName(subject,t)} ${t('verwijderen')}`}><Trash2 size={13} /></button></div>)}</div><div className="subject-add"><input value={newSubject} onChange={(event) => setNewSubject(event.target.value)} placeholder={t('Nieuw vak')} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); add() } }} /><button onClick={add} aria-label={t('Vak toevoegen')}><Plus size={15} /></button></div></div><div className="settings-section theme-setting"><p className="eyebrow">{t('Weergave')}</p><ModePicker darkMode={darkMode} onChange={setDarkMode}/></div><div className="settings-section theme-setting"><p className="eyebrow">{t('Kleurthema')}</p><div className="theme-grid">{colorThemes.map(([id, label, Icon]) => <button key={id} type="button" aria-pressed={colorTheme === id} className={`theme-swatch theme-${id}${colorTheme === id ? ' selected' : ''}`} onClick={() => setColorTheme(id)}><span className="theme-swatch-dot" aria-hidden="true"><Icon size={15} strokeWidth={2.2} /></span><span>{label}</span></button>)}</div></div><div className="settings-actions"><button className="ghost-button" onClick={onImport}><FileUp size={16} /> {t('Importeren')}</button><button className="ghost-button" onClick={onExport}><Download size={16} /> {t('Exporteren')}</button></div></section></div> }
 function PeriodModal({ name, from, to, onClose, onCreate }: { name: string; from: string; to: string; onClose: () => void; onCreate: (name: string, from: string, to: string) => void }) { const { t } = useLanguage(); const [form, setForm] = useState({ name, from, to }); return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><form className="modal" onSubmit={(event) => { event.preventDefault(); if (form.name.trim() && form.from && form.to) onCreate(form.name.trim(), form.from, form.to) }}><div className="modal-head"><div><p className="eyebrow">{t('Nieuwe toetsweek')}</p><h2>{t('Toetsweek toevoegen')}</h2></div><button type="button" className="icon-button" onClick={onClose} aria-label={t('Sluiten')}><X size={18} /></button></div><div className="form-grid"><label className="full">{t('Naam')}<input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder={t('Bijv. Toetsweek december')} /></label><label>{t('Van')}<input type="date" value={form.from} onChange={(event) => setForm({ ...form, from: event.target.value })} /></label><label>{t('Tot')}<input type="date" min={form.from} value={form.to} onChange={(event) => setForm({ ...form, to: event.target.value })} /></label></div><div className="modal-actions"><button type="button" className="ghost-button" onClick={onClose}>{t('Annuleren')}</button><button className="add-button" type="submit" disabled={!form.name.trim()}><Plus size={16} /> {t('Toevoegen')}</button></div></form></div> }
-function EntryModal({ subjects, entry, date, defaultType, onSave, onDelete, onClose }: { subjects: string[]; entry: Entry | null; date: string; defaultType: EntryType; onSave: (entry: Omit<Entry, 'id'> & { id?: string }) => void; onDelete?: () => void; onClose: () => void }) { const { t } = useLanguage(); const [form, setForm] = useState({ date: entry?.date || date, start: entry?.start || '16:00', end: entry?.end || '17:00', title: entry?.title || '', subject: entry?.subject || (defaultType === 'notitie' ? 'Algemeen' : ''), type: entry?.type || defaultType, details: entry?.details || '', estimatedTime: entry?.estimatedTime || '' }); return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><form className="modal" onSubmit={(event) => { event.preventDefault(); if (form.title.trim() && (form.type === 'notitie' || form.subject.trim())) onSave({ ...form, title: form.title.trim(), id: entry?.id }) }}><div className="modal-head"><div><h2>{entry ? t('Planning aanpassen') : t('Aan je planning toevoegen')}</h2></div><button type="button" className="icon-button" onClick={onClose} aria-label={t('Sluiten')}><X size={18} /></button></div><div className="form-grid"><label>{t('Datum')}<input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label>{form.type === 'leren' && <label htmlFor="estimated-time">{t('Geschatte tijd')}<input id="estimated-time" type="text" value={form.estimatedTime} onChange={(event) => setForm({ ...form, estimatedTime: event.target.value })} placeholder={t('Bijv. 45 minuten')} /></label>}<label>{t('Soort')}<select value={form.type} onChange={(event) => { const type = event.target.value as EntryType; setForm({ ...form, type, subject: type === 'notitie' ? 'Algemeen' : form.subject === 'Algemeen' ? '' : form.subject }) }}><option value="leren">{t('Leerwerk')}</option><option value="toets">{t('Toets')}</option><option value="notitie">{t('Algemeen')}</option></select></label>{form.type !== 'notitie' && <label>{t('Vak')}<div className="subject-select">{form.subject && <SubjectDot name={form.subject} />}<select value={form.subject} onChange={(event) => setForm({ ...form, subject: event.target.value })}><option value="">{t('Selecteer vak')}</option>{subjects.map((subject) => <option key={subject} value={subject}>{subjectName(subject,t)}</option>)}</select></div></label>}<label className="full">{t('Titel')}<input autoFocus value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder={t('Wat wil je plannen?')} /></label><label className="full">Details<textarea value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} placeholder={t('Optioneel')} /></label></div><div className={onDelete ? "modal-actions" : "modal-actions modal-right"}>{onDelete && <button type="button" className="delete-button" onClick={onDelete}><Trash2 size={15} /> {t('Verwijderen')}</button>}<button className="add-button" type="submit">{t('Opslaan')}</button></div></form></div> }
+function EntryModal({ compact, subjects, entry, date, defaultType, onSave, onDelete, onClose }: { compact: boolean; subjects: string[]; entry: Entry | null; date: string; defaultType: EntryType; onSave: (entry: Omit<Entry, 'id'> & { id?: string }) => void; onDelete?: () => void; onClose: () => void }) { const { t } = useLanguage(); const [form, setForm] = useState({ date: entry?.date || date, start: entry?.start || '16:00', end: entry?.end || '17:00', title: entry?.title || '', subject: entry?.subject || (defaultType === 'notitie' ? 'Algemeen' : ''), type: entry?.type || defaultType, details: entry?.details || '', estimatedTime: entry?.estimatedTime || '' }); return <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}><form className="modal" onSubmit={(event) => { event.preventDefault(); if (form.title.trim() && (form.type === 'notitie' || form.subject.trim())) onSave({ ...form, title: form.title.trim(), id: entry?.id }) }}><div className="modal-head"><div><h2>{entry ? t('Planning aanpassen') : t('Aan je planning toevoegen')}</h2></div><button type="button" className="icon-button" onClick={onClose} aria-label={t('Sluiten')}><X size={18} /></button></div><div className="form-grid"><label>{t('Datum')}<input type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label>{form.type === 'leren' && <label htmlFor="estimated-time">{t('Geschatte tijd')}<input id="estimated-time" type="text" value={form.estimatedTime} onChange={(event) => setForm({ ...form, estimatedTime: event.target.value })} placeholder={t('Bijv. 45 minuten')} /></label>}<label>{t('Soort')}<select value={form.type} onChange={(event) => { const type = event.target.value as EntryType; setForm({ ...form, type, subject: type === 'notitie' ? 'Algemeen' : form.subject === 'Algemeen' ? '' : form.subject }) }}><option value="leren">{t('Leerwerk')}</option><option value="toets">{t('Toets')}</option><option value="notitie">{t('Algemeen')}</option></select></label>{form.type !== 'notitie' && <label>{t('Vak')}<div className="subject-select">{form.subject && <SubjectDot name={form.subject} />}<select value={form.subject} onChange={(event) => setForm({ ...form, subject: event.target.value })}><option value="">{t('Selecteer vak')}</option>{subjects.map((subject) => <option key={subject} value={subject}>{subjectName(subject,t)}</option>)}</select></div></label>}<label className="full">{t('Titel')}<input autoFocus={!compact} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder={t('Wat wil je plannen?')} /></label><label className="full">Details<textarea value={form.details} onChange={(event) => setForm({ ...form, details: event.target.value })} placeholder={t('Optioneel')} /></label></div><div className={onDelete ? "modal-actions" : "modal-actions modal-right"}>{onDelete && <button type="button" className="delete-button" onClick={onDelete}><Trash2 size={15} /> {t('Verwijderen')}</button>}<button className="add-button" type="submit">{t('Opslaan')}</button></div></form></div> }
 
 
 function SubjectFilters({subjects, selected, onChange}: {
@@ -447,6 +533,7 @@ function SubjectFilters({subjects, selected, onChange}: {
   </div>
 }
 function PlannerPreview({ subjects }: {subjects:string[]}) {
+  const compact = useCompactPlanner()
   const [filters, setFilters] = useState<string[]>([])
   const { t, shortDate } = useLanguage()
   const date = new Date()
@@ -476,7 +563,7 @@ function PlannerPreview({ subjects }: {subjects:string[]}) {
       </div>
     </div>
     <SubjectFilters subjects={sample.slice(0,3)} selected={filters} onChange={setFilters} />
-    <div inert><WeekCalendar days={days} today={days[0]}
+    <div inert><WeekCalendar compact={compact} days={days} today={days[0]}
       entries={entries.filter(entry => !filters.length || filters.includes(entry.subject))}
       onAdd={noop} onMove={noop} onSelectDate={noop} onSelectEntry={noop} /></div>
   </section>
@@ -555,6 +642,7 @@ const lessons = [
 
 function PlannerTour({stepBack, finish}: {stepBack:()=>void; finish:()=>void}) {
   const {t, language} = useLanguage()
+  const compact = useCompactPlanner()
   const [lesson, setLesson] = useState(0)
   const [tick, setTick] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -630,6 +718,7 @@ function PlannerTour({stepBack, finish}: {stepBack:()=>void; finish:()=>void}) {
       const second = root?.querySelector('.calendar-day:nth-child(2)')?.getBoundingClientRect()
       const distance = first && second ? second.left-first.left : 0
       root?.style.setProperty('--drag-distance', distance+'px')
+      root?.style.setProperty('--drag-down', (first && second ? second.top-first.top : 0)+'px')
       const button = root?.querySelector(target)?.getBoundingClientRect()
       const box = root?.getBoundingClientRect()
       if (!button || !box) return
@@ -662,7 +751,7 @@ function PlannerTour({stepBack, finish}: {stepBack:()=>void; finish:()=>void}) {
           </div>
           <SubjectFilters subjects={['Wiskunde','Engels']} selected={filtered?['Wiskunde']:[]} onChange={noop}/>
           <div className="week-layout">
-            <WeekCalendar days={days} today={days[0]} entries={visible} onSelectEntry={noop} onMove={noop} onAdd={noop} onSelectDate={noop}/>
+            <WeekCalendar compact={compact} days={days} today={days[0]} entries={visible} onSelectEntry={noop} onMove={noop} onAdd={noop} onSelectDate={noop}/>
             {details && <EntryDetails entry={sample[0]} onEdit={noop} onClose={noop}/>}
           </div>
           {adding && <div className="demo-form">
@@ -683,7 +772,11 @@ function PlannerTour({stepBack, finish}: {stepBack:()=>void; finish:()=>void}) {
         <progress value={tick} max={duration} aria-label={t(lessons[lesson][0])}/>
         <button aria-label={t('Opnieuw afspelen')} onClick={()=>select(lesson)}><RotateCcw size={17}/></button>
       </div>
-      <p className="lesson-caption">{t(shortcut ? 'Beweeg je muis over een dag en klik op de plus om meteen voor die datum te plannen.' : lessons[lesson][1])}</p>
+      <p className="lesson-caption">{t(compact && shortcut
+        ? 'Tik op de plus bij een dag om meteen voor die datum te plannen.'
+        : compact && lesson === 2 ? 'Tik op een item om de details te bekijken of het te bewerken.'
+        : compact && moving ? 'Sleep een kaart naar een andere dag of wijzig de datum via Bewerken.'
+        : shortcut ? 'Beweeg je muis over een dag en klik op de plus om meteen voor die datum te plannen.' : lessons[lesson][1])}</p>
     </div>
     <div className="setup-actions">
       <button className="setup-back" onClick={stepBack}>{t('Terug')}</button>
